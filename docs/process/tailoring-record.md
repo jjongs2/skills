@@ -74,10 +74,11 @@ process_tailoring:
     commits: "Conventional Commits with the skill as scope, e.g. feat(<skill>): ...; agent commits carry a Co-Authored-By trailer naming the agent"
     pull_requests: "one skill per pull request where possible; Closes #N; states behaviour change, version bump and how it was checked"
     tags: "<skill>/v<version>, created by the maintainer, optional"
-    agent_ready_label: "ready-for-agent (starting value; align with the triage labels the issue-tracker setup writes into AGENTS.md)"
+    agent_ready_label: "ready-for-agent, as mapped in docs/agents/triage-labels.md"
+    decision_records: "docs/adr/"
     wip_limit_open_agent_prs: 3
   tooling:                 # optional, installed per user
-    - {name: mattpocock-skills, use: "issue tracker and triage-label setup; writes an '## Agent skills' block into AGENTS.md", invoked_by: human}
+    - {name: mattpocock-skills, use: "issue tracker and triage-label setup; set up 2026-12-03 (docs/agents/, '## Agent skills' block in AGENTS.md)", invoked_by: human}
   retailoring_triggers:
     - "a second regular maintainer or regular outside contributors appear (size axis)"
     - "a skill starts acting on money, production systems or other people's data (criticality axis)"
@@ -88,7 +89,7 @@ process_tailoring:
     - "the review date, 2027-01-14"
   merged_not_owned: []
   generated_files:
-    docs/process/PROCESS.md: 3661ea55019cb8e4cf938b5ea1f380033bcbde0a258145c5f557266e5d487614
+    docs/process/PROCESS.md: d08832cd9231308fee139b0c783bce8fe3355327f327bc6189409ce05e5e35eb
     AGENTS.md#process-tailoring: 86a7e373e4c4add0e9837b6044be0ef62293dc7b2d0fd34ebaf7b238a55c5b98
   signoff: null
 ```
@@ -182,7 +183,6 @@ So far only the maintainer has been consulted. Review happens through the pull r
 
 Open questions for the trial review:
 - Is the WIP limit of 3 right?
-- Do the label names match the issue-tracker setup?
 - Is a CI workflow for the structural checks worth adding?
 - Should the repository be packaged as a plugin?
 

@@ -59,7 +59,7 @@ All conventions here are starting values, to be revisited at the trial review.
 
 ## Quality and safety rules
 
-- **Design notes.** Each SKILL.md is the design note for its skill. Write a short decision record in `docs/decisions/` only for hard-to-reverse choices, such as layout, packaging or naming.
+- **Design notes.** Each SKILL.md is the design note for its skill. Write a short decision record in `docs/adr/` only for hard-to-reverse choices, such as layout, packaging or naming.
 - **Release safety.** `main` is protected, and a broken `main` is a broken install for every user.
 - **Risks.** The risk table in the tailoring record is revisited at each monthly reflection.
 - **Security.** No secrets in the repository. Turn on secret scanning and push protection when the repository becomes public.

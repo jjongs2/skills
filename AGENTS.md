@@ -23,3 +23,17 @@ This repository follows [docs/process/PROCESS.md](docs/process/PROCESS.md). When
 - **Review.** Your own review never counts as the review. A human reviews every pull request against the issue's acceptance criteria.
 - **Limit.** If 3 of your pull requests are already open, stop and wait for review.
 <!-- process-tailoring:end -->
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in this repo's GitHub Issues, managed with the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default triage labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human` and `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
