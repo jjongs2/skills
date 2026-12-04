@@ -81,6 +81,7 @@ process_tailoring:
 ```
 
 Rules:
+- Write every free-text value (`reason`, `counterfactual`, `wins_if`, notes, triggers) as a double-quoted string, escaping `"` and `\`, so the block always parses. Check it with a YAML parser before committing.
 - Record bands and short reasons only (see Privacy in [`interview.md`](interview.md)).
 - Every omitted element carries a `reason`.
 - Every user override of the recommendation carries a `reason`.
