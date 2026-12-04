@@ -19,8 +19,8 @@ This repository follows [docs/process/PROCESS.md](docs/process/PROCESS.md). When
   Add a script only when the skill needs it, and describe it in SKILL.md.
 - **Versions.** Do not bump versions or create tags; the maintainer does that at release time.
 - **Before opening a pull request:**
-  - the frontmatter parses and has `name` and `description`;
-  - every relative link and referenced file exists;
+  - run the structural checks with `cd .github/check-skills && npm ci && npm run check`, and fix every failure. CI runs the same checks on the pull request, and they must pass;
+  - every file a skill names exists, including those not linked: the checks cover Markdown links only;
   - if behaviour changed, you ran the skill once on a representative scenario, without write credentials to this repository, and reported the agent used and the result in the pull request.
 - **Mark your work.** Add a `Co-Authored-By:` trailer naming the agent to every commit.
 - **You may:**

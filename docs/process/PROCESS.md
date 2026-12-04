@@ -33,10 +33,14 @@ One maintainer works with AI agents, some of which run unattended. Work flows co
    - The pull request title is a Conventional Commit with the skill as scope, such as `feat(<skill>): …`, `fix(<skill>): …`, `docs: …` or `chore: …`. Squash merge turns that title into the commit on `main`.
 3. **Verify.** A pull request is ready for merge when:
    - it links its issue (`Closes #N`);
-   - the author has run the structural checks. There is no CI yet. The checks are:
-     - the frontmatter parses and has `name` and `description`;
-     - `name` equals the directory name;
-     - every relative link and referenced file exists.
+   - the `check-skills` CI workflow passes. It runs on every pull request and every push to `main`, and fails when:
+     - a SKILL.md's frontmatter does not parse, or lacks `name` or `description`;
+     - `name` differs from the directory name;
+     - the `skills` CLI does not discover a skill under `skills/`;
+     - a relative link in a Markdown file points to a missing file. External URLs are not checked, nor are links in a skill's `templates/`, which resolve where the template is rendered.
+
+     Run the same checks before pushing: `cd .github/check-skills && npm ci && npm run check`.
+   - every file a skill names exists. CI checks Markdown links only.
    - if the skill's behaviour changed, it was run once on a representative scenario. The run happens somewhere without write credentials to this repository. The pull request names the agent and says what happened.
    - the maintainer has read every changed file under `skills/` (see *Skill content* below) and reviewed the change against the issue. An agent's review of its own work never counts as the review.
 4. **Release.**

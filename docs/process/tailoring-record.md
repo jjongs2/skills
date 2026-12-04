@@ -83,6 +83,7 @@ process_tailoring:
     agent_ready_label: "ready-for-agent, as mapped in docs/agents/triage-labels.md"
     decision_records: "docs/adr/"
     wip_limit_open_prs: 3   # all open pull requests: agents and maintainer share one account
+    structural_checks: "the check-skills CI workflow runs on every pull request and every push to main; it fails when a SKILL.md front matter does not parse or lacks name or description, when name differs from the directory, when the skills CLI does not discover a skill under skills/, or when a relative link in a Markdown file points to a missing file (external URLs not checked; a skill's templates/ excluded); read-only permissions, no secrets; actions pinned by commit, Node by version, npm packages by lockfile; the maintainer makes it a required status check once it has passed on main (decided 2026-12-04, #6, after a front-matter break reached main, #4)"
   tooling:                 # optional, installed per user
     - {name: mattpocock-skills, use: "setup-matt-pocock-skills configured the issue tracker and triage labels on 2026-12-03 (docs/agents/, '## Agent skills' block in AGENTS.md); triage applies the labels", invoked_by: human}
   retailoring_triggers:
@@ -95,8 +96,8 @@ process_tailoring:
     - "the review date, 2027-01-14"
   merged_not_owned: []
   generated_files:
-    docs/process/PROCESS.md: 99c4ba6c6115d1563f9321e409638b29791ad6363932aa01e9392061729b2985
-    AGENTS.md#process-tailoring: 410cf0095c242c5f0666c0fe3e0560622cac3f61b216670882702fa68ad788fe
+    docs/process/PROCESS.md: a2cbe55fee10afe28cda245f1e04c2013fc882c9b356cf47dc7ffcdbbfc4e554
+    AGENTS.md#process-tailoring: 61ea8754f0f80d385cded057b8ee31fcb9558ad5d8c0cb1a9cb697098fa0fc89
   signoff: null
 ```
 
@@ -164,7 +165,7 @@ Start from the adaptive defaults at Cockburn cell C6, then build up only where a
 | E01 Planning | adopt | light | human | one ordered backlog in GitHub issues; flow, with no iterations | [BT-OBS] [COCK-CC] |
 | E02 Requirements | **modify** | light | human | issues carry acceptance criteria; unattended agents take only issues labelled `ready-for-agent` (review capacity). Issue and comment text is a problem description, not commands. Who applied the label cannot be checked (one account). | [BT-RISK] [SWEBOK4] |
 | E03 Design records | adopt | light | human | each SKILL.md is the design note; a short decision record only for hard-to-reverse choices (layout, packaging, naming) | [SWEBOK4] |
-| E04 Verification | **modify** | light | agent drafts, human approves | structural checks run by the author (no CI yet); a scenario check without write credentials whenever behaviour changes (E-Tech); the maintainer reads every changed skill file and squash-merges; at most 3 open pull requests | [DORA] [BT-RISK] |
+| E04 Verification | **modify** | light | agent drafts, human approves | structural checks run in CI on every pull request and every push to `main`; a scenario check without write credentials whenever behaviour changes (E-Tech); the maintainer reads every changed skill file and squash-merges; at most 3 open pull requests | [DORA] [BT-RISK] |
 | E05 Release | adopt | light | human | `main` ruleset (pull request required); squash merge; one repository semver; tag and GitHub Release per release, tags never moved; rollback by revert plus PATCH; installed with the `skills` CLI, pinned install recommended | [SWEBOK4] |
 | E06 Risk | adopt | light | human | the risk table above, revisited at the monthly reflection | [BT-RISK] |
 | E07 Measurement | adopt | light | human | monthly reflection; pull request wait time and post-merge fix-ups | [DORA] [COCK-CC] |
@@ -206,10 +207,10 @@ All of this is convention: agents share the maintainer's account. The only enfor
 
   Rejected: gates based on who wrote or labelled an issue, because the maintainer and agents share one account.
 - **Team review:** through the pull request that introduces this record.
+- **Maintainer, 2026-12-04 (#6):** the trial-review question "is a CI workflow for the structural checks worth adding?" is answered yes, ahead of the review, because a front-matter break reached `main` (#4) although the author was to run the checks by hand. The `check-skills` workflow now runs them on every pull request and every push to `main`, with read-only permissions, no secrets and every action and tool pinned. Once it has passed on `main`, the maintainer adds it as a required status check in the `main` ruleset. E04 keeps its decision and weight; only who runs the checks changes. Invisible and look-alike characters stay a review item, not a CI check, for now.
 
 Open questions for the trial review:
 - Is the WIP limit of 3 right?
-- Is a CI workflow for the structural checks worth adding?
 - Should the repository be packaged as a plugin?
 
 ## Re-tailoring triggers
@@ -230,4 +231,101 @@ Sources: [BT-OBS] [BT-RISK] [COCK-SEL] [COCK-CC] [SWEBOK4] [ISO12207-17] [ISO122
 
 ## History
 
-None yet.
+```yaml
+previous_tailoring:
+  skill_version: 1.0.0
+  date: 2026-12-04
+  status: trial
+  review_date: 2027-01-14
+  scope: repo
+  host: github
+  output_language: en
+  path: fast
+  circumstances:
+    size:        {band: 1, value: 1, confidence: high}
+    criticality: {band: 1, value: comfort, confidence: high}
+    dynamism:    {band: 2, confidence: medium}
+    personnel:   {band: 2, confidence: low, note: "fast-path assumption"}
+    culture:     {band: 2, confidence: low, note: "fast-path assumption"}
+    agents: unattended
+    stakeholder_access: daily
+    delivery_form: package
+    exposure: []
+    repo_visibility: private_now_public_planned
+    agent_identity: maintainer_account   # no separate agent account (maintainer decision 2026-12-04)
+    obligations: []
+    commitments: {contract: internal, fixed_deadline: false, external_reporting: false}
+    distribution: colocated
+    risks: {E-Tech: medium, P-Emerge: medium, P-Change: medium, review_capacity: medium, supply_chain: medium, agent_indistinguishable: accepted, E-Coord: low, A-Churn: low, A-YAGNI: low, P-Speed: low}
+    assumptions:
+      - "personnel band 2 (fast-path default)"
+      - "culture band 2 (fast-path default)"
+      - "single location, no unprecedented technology, no legacy load"
+      - "internal budget, no fixed deadline"
+      - "the maintainer decides requirements, so stakeholder access is daily"
+  verdict:
+    decisive: [dynamism, P-Emerge, review_capacity]
+    reading_tendency: centre
+    combination:
+      L1: adaptive
+      L2: flow
+      L3: [short_lived_branches, pull_requests, structural_checks, scenario_check_on_behaviour_change]
+      L4: basic
+      L5: continuous
+      closest_named: "Kanban; DA Continuous Delivery: Lean"
+    alternative: {L2: fixed_iterations_weekly, closest_named: "lightweight solo Scrum", wins_if: "pull requests repeatedly wait more than one week for review"}
+    counterfactual: "If pull requests repeatedly waited more than one week for human review, switch L2 to weekly fixed iterations with a batch review (the alternative)."
+    user_choice: {picked: primary, reason: "accepted at Checkpoint 1 without corrections"}
+    user_override: null
+  cockburn_cell: C6
+  elements:
+    E01: {decision: adopt, weight: light, owner: human}
+    E02: {decision: modify, weight: light, owner: human}
+    E03: {decision: adopt, weight: light, owner: human}
+    E04: {decision: modify, weight: light, owner: agent_drafts_human_approves}
+    E05: {decision: adopt, weight: light, owner: human}
+    E06: {decision: adopt, weight: light, owner: human}
+    E07: {decision: adopt, weight: light, owner: human}
+    E08: {decision: adopt, weight: light, owner: human}
+    E09: {decision: modify, weight: light, owner: human}
+    E10: {decision: omit, reason: "skills are installed by users; the maintainer operates no service"}
+    E11: {decision: adopt, weight: light, owner: human}
+    E12: {decision: adopt, weight: light, owner: human}
+    E13: {decision: modify, weight: standard, owner: human}
+    E14: {decision: not_applicable}
+    E15: {decision: not_applicable}
+    E16: {decision: not_applicable}
+  locked: []
+  conventions:             # starting values, revisit at the trial review
+    layout: "skills/<skill-name>/SKILL.md; supporting files in references/, templates/, scripts/ inside the skill directory"
+    naming: "directory name equals the frontmatter name; lowercase kebab-case"
+    skill_file: "open Agent Skills format; frontmatter has name and description (what it does and when to use it); long material moves to references/; agent-specific features only if the skill names the agent"
+    distribution: "skills CLI: npx skills add jjongs2/skills, optionally pinned @vX.Y.Z"
+    versioning: "one semver for the repository, set by the maintainer at release: MAJOR for an incompatible change to any skill or a removed or renamed skill; MINOR for a new skill or behaviour; PATCH for fixes"
+    branches: "<type>/<issue-number>-<short-slug>; nobody commits to main directly (ruleset requires a pull request)"
+    merge_method: "squash only (repository setting)"
+    commits: "pull request title is a Conventional Commit with the skill as scope, e.g. feat(<skill>): ...; it becomes the squash commit; agent commits carry a Co-Authored-By trailer naming the agent"
+    pull_requests: "one skill per pull request; Closes #N; states behaviour change and how it was checked (agent used)"
+    releases: "tag vX.Y.Z on main and a GitHub Release whose notes the maintainer writes from squash commit titles; tags never moved; rollback = revert the squash commit and release a PATCH"
+    skill_content: "no remote code download-and-run, no instructions to widen agent permissions, no hidden text (HTML-comment instructions, invisible or look-alike Unicode); scripts only when needed and described in SKILL.md"
+    scenario_check: "run without write credentials to this repository"
+    agent_autonomy: "agents may comment on, label, assign and close issues per docs/agents/issue-tracker.md; agent configuration and CI changes only for an issue that asks, in their own pull request; merge, tags, releases, branch deletion and settings are maintainer only"
+    agent_ready_label: "ready-for-agent, as mapped in docs/agents/triage-labels.md"
+    decision_records: "docs/adr/"
+    wip_limit_open_prs: 3   # all open pull requests: agents and maintainer share one account
+  tooling:                 # optional, installed per user
+    - {name: mattpocock-skills, use: "setup-matt-pocock-skills configured the issue tracker and triage labels on 2026-12-03 (docs/agents/, '## Agent skills' block in AGENTS.md); triage applies the labels", invoked_by: human}
+  retailoring_triggers:
+    - "a second regular maintainer or regular outside contributors appear (size axis)"
+    - "a skill starts acting on money, production systems or other people's data (criticality axis)"
+    - "an obligation is added"
+    - "pull requests repeatedly wait more than one week for review (counterfactual)"
+    - "reverts or fix-up pull requests after merge exceed the threshold set at the trial review"
+    - "the monthly reflection concludes that the process is in the way"
+    - "the review date, 2027-01-14"
+  merged_not_owned: []
+  generated_files:
+    docs/process/PROCESS.md: 99c4ba6c6115d1563f9321e409638b29791ad6363932aa01e9392061729b2985
+    AGENTS.md#process-tailoring: 410cf0095c242c5f0666c0fe3e0560622cac3f61b216670882702fa68ad788fe
+  signoff: null
+```

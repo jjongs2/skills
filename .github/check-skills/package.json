@@ -1,0 +1,17 @@
+{
+  "name": "check-skills",
+  "private": true,
+  "description": "Structural checks for the skills in this repository; run by .github/workflows/check-skills.yml.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "node check.mjs ../..",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "skills": "1.10.0",
+    "yaml": "2.9.1"
+  }
+}

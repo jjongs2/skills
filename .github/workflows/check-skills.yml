@@ -1,0 +1,36 @@
+name: check-skills
+
+# Fails when a skill would not install, or would break after install:
+# front matter, name and directory, discovery by the skills CLI, and
+# relative links. The checks live in .github/check-skills/.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check skill structure
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: .github/check-skills
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.14.0
+      # Exact versions and integrity hashes come from package-lock.json.
+      - name: Install the pinned skills CLI and YAML parser
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Test the check script
+        run: npm test
+      - name: Check skills and links
+        run: npm run check
