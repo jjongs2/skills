@@ -9,11 +9,12 @@ This repository follows [docs/process/PROCESS.md](docs/process/PROCESS.md). When
   - Work on a branch with your own prefix, never on `main`. Open a pull request with `Closes #N`.
   - Keep one skill per pull request where possible.
   - Commit with Conventional Commits, using the skill as scope: `feat(<skill>): …`.
-- **Layout.** Skills live in `skills/<skill-name>/SKILL.md`; the directory name equals the frontmatter `name`. If a change alters a skill's behaviour, bump its semver in the same pull request.
+- **Layout.** Skills live in `skills/<skill-name>/SKILL.md` and follow the open Agent Skills format; the directory name equals the frontmatter `name`. Do not use agent-specific features unless the skill states which agent it needs.
+- **Versions.** Do not bump versions or create tags; the maintainer does that at release time.
 - **Before opening a pull request:**
   - the frontmatter parses and has `name` and `description`;
   - every relative link and referenced file exists;
-  - if behaviour changed, you ran the skill once on a representative scenario and reported the result in the pull request.
+  - if behaviour changed, you ran the skill once on a representative scenario and reported the agent used and the result in the pull request.
 - **Mark your work.** Add a `Co-Authored-By:` trailer naming the agent to every commit.
 - **You may:** edit files, run tests and checks, create branches, push them, and open pull requests.
 - **Ask a human before:** merging to `main`; changing dependencies; changing agent instructions, hooks or CI workflows.

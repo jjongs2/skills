@@ -1,6 +1,6 @@
 # skills
 
-Personal [Claude Code](https://code.claude.com/docs) skills.
+Agent skills in the open [Agent Skills](https://agentskills.io) format (`SKILL.md`). They work with any coding agent that supports the format, such as Claude Code, Codex, Cursor and OpenCode.
 
 ## Skills
 
@@ -8,33 +8,32 @@ Personal [Claude Code](https://code.claude.com/docs) skills.
 |---|---|
 | _none yet_ | |
 
-Each skill lives in `skills/<skill-name>/` and has its own version, stated in its `SKILL.md`.
-
 ## Install
 
-Clone the repository once:
+With the [`skills` CLI](https://github.com/vercel-labs/skills) (Node.js 22.20 or later):
 
 ```bash
-git clone https://github.com/jjongs2/skills.git
+npx skills add jjongs2/skills
 ```
 
-Then make a skill available to Claude Code, either for all your projects:
+It asks which skills to install and for which agents. Common variants:
 
 ```bash
-ln -s "$PWD/skills/skills/<skill-name>" ~/.claude/skills/<skill-name>
+npx skills add jjongs2/skills --list                    # list the skills
+npx skills add jjongs2/skills --skill <name> -g         # one skill, for all projects
+npx skills add jjongs2/skills@v1.0.0 --skill <name>     # pin a release
+npx skills update                                       # update installed skills
 ```
 
-or for one project only (run from that project's root):
+Without Node.js, copy `skills/<name>/` into your agent's skills directory.
 
-```bash
-mkdir -p .claude/skills && cp -r /path/to/skills/skills/<skill-name> .claude/skills/
-```
+## Versions
 
-A symlink picks up updates on `git pull`; a copy stays at the version you copied. `main` is always installable.
+Releases are semver tags (`vX.Y.Z`) with notes in [GitHub Releases](https://github.com/jjongs2/skills/releases). `main` is always installable and may be ahead of the latest release.
 
 ## Contributing
 
-Open an issue first. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [development process](docs/process/PROCESS.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

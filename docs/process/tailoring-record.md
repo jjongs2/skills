@@ -68,12 +68,13 @@ process_tailoring:
   conventions:             # starting values, revisit at the trial review
     layout: "skills/<skill-name>/SKILL.md; supporting files in references/, templates/, scripts/ inside the skill directory"
     naming: "directory name equals the frontmatter name; lowercase kebab-case"
-    skill_file: "frontmatter has name and description (what it does and when to use it); the body states the skill version; long material moves to references/"
-    versioning: "semver per skill: MAJOR for incompatible changes to inputs, outputs or files written; MINOR for new behaviour; PATCH for fixes without behaviour change; bump in the same pull request"
+    skill_file: "open Agent Skills format; frontmatter has name and description (what it does and when to use it); long material moves to references/; agent-specific features only if the skill names the agent"
+    distribution: "skills CLI: npx skills add jjongs2/skills, optionally pinned @vX.Y.Z"
+    versioning: "one semver for the repository, set by the maintainer at release: MAJOR for an incompatible change to any skill or a removed or renamed skill; MINOR for a new skill or behaviour; PATCH for fixes"
     branches: "<type>/<short-slug>; agents use their own prefix; nobody commits to main directly"
     commits: "Conventional Commits with the skill as scope, e.g. feat(<skill>): ...; agent commits carry a Co-Authored-By trailer naming the agent"
-    pull_requests: "one skill per pull request where possible; Closes #N; states behaviour change, version bump and how it was checked"
-    tags: "<skill>/v<version>, created by the maintainer, optional"
+    pull_requests: "one skill per pull request where possible; Closes #N; states behaviour change and how it was checked (agent used)"
+    releases: "tag vX.Y.Z on main and a GitHub Release with notes from Conventional Commits, by the maintainer"
     agent_ready_label: "ready-for-agent, as mapped in docs/agents/triage-labels.md"
     decision_records: "docs/adr/"
     wip_limit_open_agent_prs: 3
@@ -89,8 +90,8 @@ process_tailoring:
     - "the review date, 2027-01-14"
   merged_not_owned: []
   generated_files:
-    docs/process/PROCESS.md: d08832cd9231308fee139b0c783bce8fe3355327f327bc6189409ce05e5e35eb
-    AGENTS.md#process-tailoring: 86a7e373e4c4add0e9837b6044be0ef62293dc7b2d0fd34ebaf7b238a55c5b98
+    docs/process/PROCESS.md: 1c6592c18a4013fb9c94a02f63b96f115994a2f77c352f20d8a418e01202b7dd
+    AGENTS.md#process-tailoring: abc9f3641b5dc3c5350420da0ec17312cabddd5b5412f5df4eb4321f75164284
   signoff: null
 ```
 
@@ -106,7 +107,7 @@ New repository, so there was no history scan. All values come from the interview
 | Personnel | 2 | fast-path assumption | low |
 | Culture | 2 | fast-path assumption | low |
 
-Other facts: no obligations (A3). Delivered as a package that users install (A4), so every merge to `main` is a release. No personal or payment data (A5). The repository starts private and will become public (A1), which makes issue text from strangers untrusted input. AI agents run unattended (A7).
+Other facts: no obligations (A3). Delivered as a package that users install (A4), so `main` must always be installable. No personal or payment data (A5). The repository starts private and will become public (A1), which makes issue text from strangers untrusted input. AI agents run unattended (A7).
 
 ## Verdict
 
@@ -132,7 +133,7 @@ Other facts: no obligations (A3). Delivered as a package that users install (A4)
 | L2 | flow, with a WIP limit on open agent pull requests |
 | L3 | short-lived branches and pull requests; structural checks; a scenario check when a skill's behaviour changes |
 | L4 | basic, with the maintainer reviewing and merging every change |
-| L5 | continuous: `main` is what users install |
+| L5 | continuous: `main` is always installable; tagged semver releases for users who pin |
 
 This is closest to Kanban and the DA Continuous Delivery: Lean lifecycle [DA]. Crystal Clear's frequent delivery and reflective improvement serve as the floor [COCK-CC]. The third Crystal Clear property, close communication, is trivially met by a team of one.
 
@@ -157,7 +158,7 @@ Start from the adaptive defaults at Cockburn cell C6, then build up only where a
 | E02 Requirements | **modify** | light | human | issues carry acceptance criteria. Unattended agents take only issues the maintainer has labelled ready for an agent, because issue text from strangers is untrusted and review capacity is one person. | [BT-RISK] [SWEBOK4] |
 | E03 Design records | adopt | light | human | each SKILL.md is the design note; a short decision record only for hard-to-reverse choices (layout, packaging, naming) | [SWEBOK4] |
 | E04 Verification | **modify** | light | agent drafts, human approves | structural checks pass; a scenario check whenever behaviour changes (E-Tech); the maintainer reviews and merges every change; at most 3 open agent pull requests | [DORA] [BT-RISK] |
-| E05 Release | adopt | light | human | protected `main`; per-skill semver; tags optional | [SWEBOK4] |
+| E05 Release | adopt | light | human | protected `main`; one repository semver; tag and GitHub Release per release; installed with the `skills` CLI | [SWEBOK4] |
 | E06 Risk | adopt | light | human | the risk table above, revisited at the monthly reflection | [BT-RISK] |
 | E07 Measurement | adopt | light | human | monthly reflection; agent pull request wait time and post-merge fix-ups | [DORA] [COCK-CC] |
 | E08 Roles | adopt | light | human | the maintainer decides requirements, merges, releases and process changes | [SWEBOK4] |
@@ -176,6 +177,10 @@ Start from the adaptive defaults at Cockburn cell C6, then build up only where a
 The merge gate is advisory until branch protection enforces it.
 
 **Conventions:** see `conventions` in the YAML block. All of them are starting values, to be revisited at the trial review.
+
+## Amendments
+
+- 2026-12-04, at the maintainer's request: skills are written for any agent that supports the open Agent Skills format, not for one agent; distribution uses the `skills` CLI with repository-wide semver release tags instead of per-skill versions. This changes the E05 conventions only; the verdict is unchanged.
 
 ## Affected parties
 

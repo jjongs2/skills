@@ -5,7 +5,7 @@ Status: trial · trial review on 2027-01-14 · decisions and rationale: [tailori
 
 ## How we work, in one paragraph
 
-One maintainer works with AI agents, some of which run unattended. Work flows continuously and there are no iterations. Issues form a single ordered backlog. Each change goes through a short-lived branch and a pull request, and the maintainer reviews and merges every one. `main` is always installable, because users install from it. This is closest to Kanban (the DA Continuous Delivery: Lean lifecycle).
+One maintainer works with AI agents, some of which run unattended. Work flows continuously and there are no iterations. Issues form a single ordered backlog. Each change goes through a short-lived branch and a pull request, and the maintainer reviews and merges every one. `main` is always installable; the maintainer cuts semver releases that users can pin. This is closest to Kanban (the DA Continuous Delivery: Lean lifecycle).
 
 ## Roles and decisions
 
@@ -34,12 +34,11 @@ One maintainer works with AI agents, some of which run unattended. Work flows co
 3. **Verify.** A pull request is ready for merge when:
    - it links its issue (`Closes #N`);
    - the structural checks pass: the frontmatter parses and has `name` and `description`, `name` equals the directory name, and every relative link and referenced file exists;
-   - if the skill's behaviour changed, it was run once on a representative scenario in a fresh session, and the pull request says what happened;
-   - the version was bumped if behaviour changed;
+   - if the skill's behaviour changed, it was run once on a representative scenario in a fresh agent session, and the pull request names the agent and says what happened;
    - the maintainer has reviewed it. An agent's review of its own work never counts as the review.
 4. **Release.**
-   - Merging to `main` releases the change, because users install from `main`.
-   - The maintainer may tag `<skill>/v<version>`.
+   - Merging to `main` makes the change available to anyone who installs without a version pin.
+   - The maintainer cuts releases: a semver tag `vX.Y.Z` on `main` and a GitHub Release whose notes are drawn from the Conventional Commit messages. Users pin a release with `npx skills add jjongs2/skills@vX.Y.Z`.
    - To roll back, revert the merge commit.
 
 ## Repository conventions
@@ -49,11 +48,12 @@ All conventions here are starting values, to be revisited at the trial review.
 - **Layout.** `skills/<skill-name>/SKILL.md`, with supporting files in `references/`, `templates/` and `scripts/` inside the skill's directory. The directory name equals the frontmatter `name`, in lowercase kebab-case.
 - **SKILL.md.**
   - The frontmatter has `name` and `description`. The description says what the skill does and when to use it.
-  - The body states the skill's version.
   - Long material moves to `references/`.
-- **Versioning.** Each skill has its own semver, bumped in the same pull request as the change:
-  - MAJOR when inputs, outputs or the files the skill writes change incompatibly;
-  - MINOR for new behaviour;
+- **Format.** Skills follow the open [Agent Skills](https://agentskills.io) format, so they work with any agent that supports it. A skill that needs agent-specific features says which agent it needs.
+- **Distribution.** Users install with the [`skills` CLI](https://github.com/vercel-labs/skills) (`npx skills add jjongs2/skills`), which finds every `skills/<skill-name>/SKILL.md`.
+- **Versioning.** One semver for the whole repository, set by the maintainer at release time, not in pull requests:
+  - MAJOR when any skill changes incompatibly (inputs, outputs or files it writes), or a skill is removed or renamed;
+  - MINOR for a new skill or new behaviour;
   - PATCH for fixes that don't change behaviour.
 - **Content.** No secrets, credentials, personal data or private repository names in skills, examples or test scenarios. Use placeholders. This repository will be public.
 
