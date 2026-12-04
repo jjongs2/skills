@@ -76,6 +76,7 @@ test("a name that differs from its directory fails", async (t) => {
     await checkRepo(root),
     (f) =>
       f.file === "skills/dir-name/SKILL.md" &&
+      f.line === 2 &&
       /name "good-skill" differs from its directory "dir-name"/.test(f.message),
   );
 });
@@ -148,7 +149,7 @@ test("the command exits 0 on a good repository and 1 with each failure listed", 
   const bad = await makeRepo(t, { "skills/dir-name/SKILL.md": goodSkill, "README.md": "[x](gone.md)\n" });
   await assert.rejects(run(process.execPath, [join(here, "check.mjs"), bad]), (err) => {
     assert.equal(err.code, 1);
-    assert.match(err.stderr, /skills\/dir-name\/SKILL\.md: name "good-skill" differs from its directory "dir-name"/);
+    assert.match(err.stderr, /skills\/dir-name\/SKILL\.md:2: name "good-skill" differs from its directory "dir-name"/);
     assert.match(err.stderr, /README\.md:1: broken link: gone\.md/);
     return true;
   });

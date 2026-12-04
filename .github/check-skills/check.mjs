@@ -53,7 +53,10 @@ async function checkSkillFile(root, dir) {
     }
   }
   if (typeof data.name === "string" && data.name !== dir) {
-    failures.push({ file, message: `name "${data.name}" differs from its directory "${dir}"` });
+    // The `name:` line in the file: front matter starts on line 2.
+    const index = match[1].split(/\r?\n/).findIndex((text) => /^name\s*:/.test(text));
+    const message = `name "${data.name}" differs from its directory "${dir}"`;
+    failures.push(index === -1 ? { file, message } : { file, line: index + 2, message });
   }
   return failures;
 }
