@@ -1,7 +1,7 @@
 ---
 name: process-tailoring
 description: "Recommend a development process for a project from software-engineering references, tailor it element by element, and set it up in the repository as a trial for team review. Use when the user explicitly asks to set up or revisit a project's development process: at the start of a project, when a team's way of working no longer fits, or after the team, risks or obligations change."
-compatibility: "Written for Claude Code (user-invoked via disable-model-invocation; dispatches a sub-agent for the repository scan). Needs git; works with GitHub, GitLab or no remote."
+compatibility: "Written for Claude Code (user-invoked via disable-model-invocation; dispatches a sub-agent for the repository scan). Needs git: the tailoring record keeps its history in it. Works with GitHub, GitLab or no remote."
 disable-model-invocation: true
 ---
 
@@ -11,7 +11,16 @@ Recommend how a team (with AI agents as one of its roles) should develop this pr
 
 The judgement is yours, but it is **evidenced**: each step below leaves a written trace the user can check, and the tailoring record is the single source of truth for everything generated.
 
-Format version: **1.0.0**. It versions the tailoring record schema and the generated files, and is written into ownership stamps and the record so a later run can tell which format it is reading. Raise it when the record schema or a template's structure changes (MAJOR when an old record can no longer be read as is). It is independent of any repository release tag.
+Format version: **1.1.0**. It versions the tailoring record schema and the generated files, and is written into ownership stamps and the record so a later run can tell which format it is reading. It is independent of any repository release tag. Raise it by what a later run must do when it reads an older record or older generated files:
+
+| Level | When | What a later run does |
+|---|---|---|
+| MAJOR | an old record can no longer be read as is: a field removed or renamed, or its meaning changed | migrates it and shows the user what was migrated |
+| MINOR | the structure grows or changes, but an old record still reads as is (a new History entry form, an optional field, a new template section) | reads it as is, and applies the new structure when it next writes |
+| PATCH | same structure, but a template's wording changes the generated text | tells the user that regenerating changes the files although no decision changed, so the change is not taken for a human edit |
+| unchanged | nothing the skill generates changes (references, sources, interview wording) | nothing |
+
+A record older by a MAJOR or MINOR step also gets the PATCH notice: every owned file's stamp carries the version, so its text changes at least there. *Re-tailoring mode* in [`references/tailoring-procedure.md`](references/tailoring-procedure.md) says when each of these happens.
 
 Talk to the user in their language (see *Format rules* in [`references/interview.md`](references/interview.md) for the first message). The output language for generated files is decided separately at Checkpoint 1.
 

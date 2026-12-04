@@ -5,7 +5,7 @@ Reference for Step 0 (target) and Step 5 (write).
 ## Resolving the target
 
 - Target root = `git rev-parse --show-toplevel` from the working directory. Outside a repository, the working directory itself is the target, unless it is the home directory or contains several repositories: then ask which directory the process is for.
-- Shallow-clone, dirty-tree, host and monorepo checks apply only when there is a repository.
+- **Git is required.** The skill writes on a branch for review and keeps the record's history in git (see *History entries* in [`tailoring-procedure.md`](tailoring-procedure.md)). Without a repository, ask to `git init` the target. If the user declines, stop before writing and say why; the interview and verdict may still be shown.
 - **Greenfield** if any of: no repository; fewer than 20 commits; the repository is under 30 days old. Otherwise brownfield. Say which one you concluded and why.
 - **Shallow clone**: `git rev-parse --is-shallow-repository`. If true, every history statistic carries "(shallow: N commits)".
 - **Monorepo signals**: workspace files (`pnpm-workspace.yaml`, `package.json` `workspaces`, `go.work`, Cargo workspace, `[tool.uv.workspace]` in `pyproject.toml`, `nx.json`, `turbo.json`, `lerna.json`) or several `packages/*` / `services/*` with their own build. If present, ask: one process for the whole repository, or one for a package? A package scope writes under `<package>/docs/process/` and records `scope: <package path>`.
@@ -13,7 +13,7 @@ Reference for Step 0 (target) and Step 5 (write).
 - **Stale clone**: if the newest commit is weeks old but the user says the team is active, say so and ask the user to pull (or to confirm where the work happens) before trusting history statistics.
 - **Unborn HEAD** (a fresh `git init` or an empty repository): ask to create an empty initial commit on the default branch first, so the tailoring branch has a base for review.
 - **Published docs**: if `docs/` is the source of a published site (`mkdocs.yml`, `docusaurus.config.*`, Sphinx `conf.py`, a docs workflow), ask whether process files should be published. If not, propose `.github/process/` (GitHub) or `.gitlab/process/` (GitLab) instead of `docs/process/`, or an exclude entry as a merge proposal.
-- Greenfield without a repository: ask whether to `git init` in the chosen directory or just write the files there. Without git there is no branch and no PR; say that the team review must then happen another way.
+- **Default branch**: the remote's HEAD (`git symbolic-ref --short refs/remotes/origin/HEAD`); with no remote, ask which branch the team merges into if it is not obvious. Re-tailoring branches start from it, and History pointers name commits on it.
 
 ## Scan for facts
 
