@@ -33,12 +33,12 @@ Locks survive the user's choices. If the user picks a combination or decision th
 
 Pointers only. The fact check behind this skill did not verify their content; consult the original and the organisation's compliance function.
 
-| Area | Examples | Typically constrains |
-|---|---|---|
-| Payments and finance | PCI DSS; Korea Electronic Financial Supervisory Regulation (전자금융감독규정); EU Digital Operational Resilience Act; SOX for financial reporting systems | E05 change control and segregation of duties, E09, E10 incident handling, E11 records |
-| Privacy | Korea Personal Information Protection Act (개인정보 보호법); EU GDPR | E09, E13 data entering agent context, E11 processing records |
-| Security certification and audit | Korea ISMS-P; SOC 2; ISO/IEC 27001; EU Cyber Resilience Act; NIS2 | E09, E10 vulnerability handling and reporting, E05 |
-| AI systems | EU AI Act (for products that *are* AI systems) | E02, E04, E11 documentation and testing of the AI system |
+| Area | Examples | Typically constrains | Extra locks |
+|---|---|---|---|
+| Payments and finance | PCI DSS; Korea Electronic Financial Supervisory Regulation (전자금융감독규정); EU Digital Operational Resilience Act; SOX for financial reporting systems | E05 change control and segregation of duties, E09, E10 incident handling, E11 records | E09, E10 |
+| Privacy | Korea Personal Information Protection Act (개인정보 보호법); EU GDPR | E09, E13 data entering agent context, E11 processing records | E09, E13 |
+| Security certification and audit | Korea ISMS-P; SOC 2; ISO/IEC 27001; EU Cyber Resilience Act; NIS2 | E09, E10 vulnerability handling and reporting, E05 | E09, E10 |
+| AI systems | EU AI Act (for products that *are* AI systems) | E02, E04, E11 documentation and testing of the AI system | E02 |
 
 ## Public-sector contracts (Korea)
 

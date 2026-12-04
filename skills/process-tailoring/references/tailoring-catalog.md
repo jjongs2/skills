@@ -77,7 +77,7 @@ Each entry: what light / standard / heavy looks like, and what to watch.
 
 Autonomy depends on the action's **reversibility** as well as project criticality. Write the resulting rules into the agent section ([`../templates/agent-section.md`](../templates/agent-section.md)).
 
-| Action reversibility → / Criticality ↓ | Reversible locally (edit, test, branch) | Reversible with effort (merge to main, adding or changing a dependency) | Hard to reverse (deploy to production, data migration, external messages, deleting data) |
+| Action reversibility → / Criticality ↓ | Reversible locally (edit, test, branch, push a feature branch, open a draft PR) | Reversible with effort (merge to main, adding or changing a dependency) | Hard to reverse (deploy to production, data migration, external messages, deleting data) |
 |---|---|---|---|
 | comfort, discretionary funds | agent acts | agent proposes, human approves (merge, dependency change) | human approves each |
 | essential funds | agent acts | human approves | human performs or approves each, with a checklist |
