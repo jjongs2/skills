@@ -1,5 +1,5 @@
 ---
-name: process-tailor
+name: process-tailoring
 description: "Recommend a development process for a project from software-engineering references, tailor it element by element, and set it up in the repository as a trial for team review. Use when the user explicitly asks to set up or revisit a project's development process: at the start of a project, when a team's way of working no longer fits, or after the team, risks or obligations change."
 compatibility: "Written for Claude Code (user-invoked via disable-model-invocation; dispatches a sub-agent for the repository scan). Needs git; works with GitHub, GitLab or no remote."
 disable-model-invocation: true
@@ -13,7 +13,7 @@ The judgement is yours, but it is **evidenced**: each step below leaves a writte
 
 Format version: **1.0.0**. It versions the tailoring record schema and the generated files, and is written into ownership stamps and the record so a later run can tell which format it is reading. Raise it when the record schema or a template's structure changes (MAJOR when an old record can no longer be read as is). It is independent of any repository release tag.
 
-Talk to the user in their language (see *Format rules* in [`references/interview.md`](references/interviews.md) for the first message). The output language for generated files is decided separately at Checkpoint 1.
+Talk to the user in their language (see *Format rules* in [`references/interview.md`](references/interview.md) for the first message). The output language for generated files is decided separately at Checkpoint 1.
 
 **Keep messages short.** The user reads every message; long checkpoint messages get skimmed and approved unread. Aim for under 500 words per message (agent rule lines shown verbatim at Checkpoint 2 don't count): compact tables, one line per item, details only where the user must decide. Full reasoning belongs in the tailoring record, which the user can read in the PR.
 
