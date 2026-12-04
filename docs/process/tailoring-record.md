@@ -96,7 +96,7 @@ process_tailoring:
     - "the review date, 2027-01-14"
   merged_not_owned: []
   generated_files:
-    docs/process/PROCESS.md: 7eb5b6b5dc1236608ce045a24d1577765f461fc701815a29b9f1cd6b1a27a13b
+    docs/process/PROCESS.md: d3b1fb761b4813455537c93d5a5d6ed965ca7121184c25b93150dde32e43c9e6
     AGENTS.md#process-tailoring: a0e61b4411d4bb80cbdcc61eef811124855f64c1a9f974d40eeb5b462558bb93
   signoff: null
 ```

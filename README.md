@@ -21,7 +21,7 @@ The CLI asks which skills to install and for which agents, and installs them fro
 ```bash
 npx skills add jjongs2/skills --list            # list the skills
 npx skills add jjongs2/skills --skill <name> -g # one skill, for all projects
-npx skills update                               # move installed skills to the latest main
+npx skills update --source jjongs2/skills       # move this repository's skills to the latest main
 ```
 
 **Reproducible installs.** A project install records each skill's commit in `skills-lock.json`. Commit that file, and `npx skills install` restores the same commit on another machine or in CI.
@@ -32,7 +32,7 @@ Without Node.js, copy `skills/<name>/` into your agent's skills directory.
 
 ## Versions
 
-Releases will be semver tags (`vX.Y.Z`) with notes in [GitHub Releases](https://github.com/jjongs2/skills/releases). Tags are never moved. `main` may be ahead of the latest release.
+Releases are semver tags (`vX.Y.Z`) with notes in [GitHub Releases](https://github.com/jjongs2/skills/releases). Tags are never moved. `main` may be ahead of the latest release.
 
 ## Contributing
 

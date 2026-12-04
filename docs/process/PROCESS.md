@@ -48,7 +48,7 @@ One maintainer works with AI agents, some of which run unattended. Work flows co
    - The maintainer cuts each release:
      - a semver tag `vX.Y.Z` on `main`;
      - a GitHub Release whose notes the maintainer writes from the squash commit titles.
-   - Once releases exist, users may pin one with `npx skills add jjongs2/skills@vX.Y.Z`. Pinning is optional: a committed `skills-lock.json` already fixes the commit a project installed.
+   - Users may pin a release; see *Distribution* below.
    - Tags are never moved or reused.
    - **Roll back.** Revert the squash commit on `main`, then release a PATCH. If the bad change was in a release, say so in that release's notes and point users to the fixed version.
 
@@ -64,7 +64,7 @@ All conventions here are starting values, to be revisited at the trial review.
 - **Distribution.** Users install with the [`skills` CLI](https://github.com/vercel-labs/skills), which finds every `skills/<skill-name>/SKILL.md`.
   - The README's first install command is the unpinned `npx skills add jjongs2/skills`.
   - For reproducible installs, users commit `skills-lock.json`. A project install records each skill's commit there, and `npx skills install` restores that commit.
-  - Pinning a release tag (`@vX.Y.Z`) is an option once releases exist.
+  - Pinning a release tag (`npx skills add jjongs2/skills@vX.Y.Z`) is an option once releases exist.
 - **Versioning.** One semver for the whole repository, set by the maintainer at release time, not in pull requests:
   - MAJOR when any skill changes incompatibly (inputs, outputs or files it writes), or a skill is removed or renamed;
   - MINOR for a new skill or new behaviour;
