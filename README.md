@@ -6,7 +6,7 @@ Agent skills in the open [Agent Skills](https://agentskills.io) format (`SKILL.m
 
 | Skill | What it does |
 |---|---|
-| _none yet_ | |
+| [`process-tailoring`](skills/process-tailoring/SKILL.md) | Recommends a development process from software-engineering references, tailors it element by element, and sets it up in the repository as a trial for team review. User-invoked; written for Claude Code. |
 
 ## Install
 
