@@ -14,7 +14,7 @@ Reference for Step 5. Notes per file in [`../templates/`](../templates/). `{{…
 
 **agent-section.md.** Behaviour rules for agents, stated positively and checkably. No skill names: teammates' agents may not have them installed.
 
-**issue/*.md.** Front matter values stay in double quotes after rendering, so a colon or brace in the text cannot break the YAML.
+**issue/*.md.** Front matter values stay in double quotes after rendering, so a colon or brace in the text cannot break the YAML; escape any `"` or `\` inside a value as `\"` and `\\`.
 
 **issue/feature.md.** Add only the fields the Definition of Ready requires, for example risk, affected requirement ID (E11) or security impact (E09).
 
