@@ -1,6 +1,6 @@
 # process-tailoring: verification report
 
-How [`process-tailoring`](../../skills/process-tailoring/SKILL.md) was tested before it was added (December 2026), and what the tests changed.
+How [`process-tailoring`](../../../skills/process-tailoring/SKILL.md) was tested before it was added (December 2026), and what the tests changed.
 
 ## Method
 
@@ -38,8 +38,9 @@ How [`process-tailoring`](../../skills/process-tailoring/SKILL.md) was tested be
 
 Made when adding the skill to this repository; not re-run:
 
-- template guidance moved from HTML comments into [`references/rendering.md`](../../skills/process-tailoring/references/rendering.md) (same text, now visible);
+- template guidance moved from HTML comments into [`references/rendering.md`](../../../skills/process-tailoring/references/rendering.md) (same text, now visible);
 - `description` extended with when to use the skill; Claude Code features declared in `compatibility`.
+- official links (publisher, standards body or DOI) added to `references/sources.md`; the research notes are in [`sources/`](sources/).
 
 ## Limits
 
