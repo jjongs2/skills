@@ -1,6 +1,6 @@
 # Tailoring procedure and record
 
-Reference for Step 5 (writing the record) and for re-tailoring mode.
+Reference for Step 5 (writing the record), for re-tailoring mode, and for raising the format version.
 
 ## Grounding of the skill's steps
 
@@ -24,7 +24,7 @@ The person running the skill is one affected party, not all of them. The PR, tri
 
 ```yaml
 process_tailoring:
-  skill_version: 1.0.0     # the skill's record and output format version (see SKILL.md)
+  skill_version: 1.1.0     # the skill's record and output format version (see SKILL.md)
   output_dir: docs/process # where the record and process files live
   date: 2026-12-03
   status: trial            # trial | adopted | superseded
@@ -89,6 +89,48 @@ Rules:
 - The record is owned and stamped but cannot hold its own hash; it is never listed in `generated_files`.
 - `skill_version` and the ownership stamp use the version stated in SKILL.md.
 
+### History entries
+
+`## History` holds one entry per replaced tailoring, newest first. Each entry is a fenced YAML block whose top key is `previous_tailoring` (never `process_tailoring`, so the record has exactly one current block). An entry is a **pointer**: the replaced block itself stays in git.
+
+```yaml
+previous_tailoring:
+  date: 2026-11-02           # the replaced block's date
+  status: trial              # the replaced block's status
+  replaced_because: "an agent now works unattended (A7: individual -> unattended)"
+  commit: <full sha>         # default-branch commit the re-tailoring started from
+```
+
+- `commit` is the full hash of the commit on the default branch that the re-tailoring branch was created from. The record in that commit has the replaced block as its current block, so `git show "<commit>:<output_dir>/tailoring-record.md"` recovers it.
+- Before writing a pointer, check that the commit is on the default branch (`git merge-base --is-ancestor "<commit>" "<default branch>"`), then run the command above and check that the file's `process_tailoring` block parses and equals the block being replaced. If either check fails, write a full block instead. This happens when the re-tailoring updates or stacks on an unmerged tailoring branch: no default-branch commit holds the replaced block yet, and a branch commit can vanish after a squash merge.
+- A **full block** is the whole replaced `process_tailoring` block under the top key `previous_tailoring`. Records of format 1.0.0 hold only full blocks. A full block still reads as is; re-tailoring offers to convert it (see *Converting full blocks*).
+- An entry with a `commit` field is a pointer; any other entry is a full block.
+
+### Converting full blocks
+
+Only after the user agrees (re-tailoring step 1). For each full block in `## History`:
+
+1. Walk the default branch's commits that changed the record, newest first: `git log --first-parent --format=%H "<default branch>" -- "<output_dir>/tailoring-record.md"`.
+2. Take the newest commit whose record's `process_tailoring` block equals the full block, comparing parsed YAML values.
+3. Replace the full block with a pointer to that commit. `date` and `status` come from the full block. `replaced_because` comes from the record's prose or the message of the next commit that changed the record; if neither says, write `"not recorded"`.
+4. If no commit matches (a shallow clone, rewritten history, a tailoring never merged), keep the full block and tell the user why.
+
+Convert in the re-tailoring's own commit, so the review shows it.
+
+## Format versions
+
+The format version in SKILL.md is raised by what a later run must do when it reads an older record or older generated files. Re-tailoring step 1 compares the record's `skill_version` with it and does what the row says for each level that differs.
+
+| Level | When | What a later run does |
+|---|---|---|
+| MAJOR | an old record can no longer be read as is: a field removed or renamed, or its meaning changed | maps old fields to current ones and lists the migrations in the first message |
+| MINOR | the structure grows or changes, but an old record still reads as is (a new History entry form, an optional field, a new template section) | reads the record as is, and writes the current structure at steps 7 and 8 |
+| PATCH | same structure, but a template's wording changes the generated text | says in the first message that regenerating changes the files although no decision changed, so the change is not taken for a human edit; Checkpoint 2's file list marks those files *regenerate (format <old> → <new>)* |
+| unchanged | nothing the skill generates changes (references, sources, interview wording) | nothing |
+
+- A record older by a MAJOR or MINOR step also gets the PATCH notice: every owned file's stamp carries the version, so its text changes at least there.
+- A record newer than the skill: say so and ask before writing, since this run may drop what it does not know.
+
 ## Re-tailoring triggers
 
 Always include, adjusted to the verdict:
@@ -102,11 +144,13 @@ Always include, adjusted to the verdict:
 
 Entered when the record exists with a parseable `process_tailoring` block.
 
-1. **Parse** the block. If it does not parse, tell the user and offer a fresh run that keeps the old record as `tailoring-record.previous.md`. If it parses but predates the current schema, map old fields to current ones and list the migrations in the first message.
+1. **Parse** the block. If it does not parse, tell the user and offer a fresh run that keeps the old record as `tailoring-record.previous.md`. Then compare its `skill_version` with the format version in SKILL.md and do what *Format versions* says for each level that differs.
+
+   If `## History` holds full blocks, say how many and how many lines they take, and offer to convert them to pointers (see *Converting full blocks*). Convert only if the user agrees; otherwise leave them as they are.
 2. **Freshness.** If the clone looks stale (see *Resolving the target* in [`repo-hosts.md`](repo-hosts.md)) or the tailoring branch was never merged, ask the user to pull or merge first; hashes compared against stale files prove nothing. If they continue anyway, say so in the record.
 3. **Hashes.** Read the YAML with a safe loader (no custom tags). Accept a `generated_files` entry only if its path is one the skill writes: a file under `output_dir` named after a template, a host template path from [`repo-hosts.md`](repo-hosts.md), or `CLAUDE.md#process-tailoring` / `AGENTS.md#process-tailoring`. Any other entry (a workflow, a script, a path with `..`, a shell metacharacter) is reported to the user and never regenerated. Quote every path in shell commands. Hash every accepted file. A mismatch means a human edited it: list those files, and for each ask whether to keep the edits (and fold them into the record as decisions) or regenerate.
 4. **What changed.** Ask once what changed since the last run, and offer the re-tailoring triggers from the record as prompts. Re-ask only the interview items the answer touches. On the standard path also re-ask items recorded with `confidence: low`; on the fast path just list the recorded assumptions in one line for confirmation. Re-run the scan for size and history.
 5. **Re-judge** only if a decisive axis or risk changed, any axis moved a band, an obligation was added or removed, or the user asks. When re-judging, run Step 3 and Checkpoint 1 as usual. Otherwise keep the verdict and skip Checkpoint 1.
 6. **Re-decide** only the elements affected by what changed. Checkpoint 2 always runs: show the decision diff (old → new, with reason), never the whole catalogue, plus the file list.
-7. **Write** on a new branch from the default branch. If the previous tailoring branch is unmerged, ask whether to update that branch or stack on it. Update the record: new date and `status: trial`; set a new review date only if decisions changed or the user asks, otherwise keep it. Regenerate owned files that were not hand-edited (an unchanged decision should produce identical bytes); propose merges for the rest.
-8. **History.** Move the previous block under `## History`, newest first, as a fenced YAML block whose top key is `previous_tailoring` (never `process_tailoring`, so the record has exactly one current block).
+7. **Write** on a new branch from the default branch, and note the full hash of the commit it starts from: it is the History pointer's `commit`. If the previous tailoring branch is unmerged, ask whether to update that branch or stack on it; either way the replaced block gets a full History entry (see *History entries*). Update the record: new date and `status: trial`; set a new review date only if decisions changed or the user asks, otherwise keep it. Regenerate owned files that were not hand-edited (an unchanged decision should produce identical bytes); propose merges for the rest.
+8. **History.** Add a pointer entry for the replaced block at the top of `## History` (see *History entries*), with why it was replaced in one line. Keep the existing entries; convert full blocks only if the user agreed at step 1.

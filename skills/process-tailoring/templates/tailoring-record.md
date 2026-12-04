@@ -26,4 +26,4 @@
 Procedure informed by SWEBOK v4 life cycle adaptation and the ISO/IEC/IEEE 12207:2017 tailoring process (2017 edition, since superseded by 12207:2026); no conformance to either is claimed. Sources: {{keys used}}.
 
 ## History
-{{previous blocks, newest first}}
+{{previous tailorings, newest first: a pointer entry for the one just replaced, then the existing entries unchanged unless converted; schema under History entries in references/tailoring-procedure.md; none on a first run}}
