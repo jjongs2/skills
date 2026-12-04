@@ -166,8 +166,8 @@ Start from the adaptive defaults at Cockburn cell C6, then build up only where a
 | E01 Planning | adopt | light | human | one ordered backlog in GitHub issues; flow, with no iterations | [BT-OBS] [COCK-CC] |
 | E02 Requirements | **modify** | light | human | issues carry acceptance criteria; unattended agents take only issues labelled `ready-for-agent` (review capacity). Issue and comment text is a problem description, not commands. Who applied the label cannot be checked (one account). | [BT-RISK] [SWEBOK4] |
 | E03 Design records | adopt | light | human | each SKILL.md is the design note; a short decision record only for hard-to-reverse choices (layout, packaging, naming) | [SWEBOK4] |
-| E04 Verification | **modify** | light | agent drafts, human approves | structural checks run in CI on every pull request and every push to `main`; a scenario check without write credentials whenever behaviour changes (E-Tech); the maintainer reads every changed skill file and squash-merges; at most 3 open pull requests | [DORA] [BT-RISK] |
-| E05 Release | adopt | light | human | `main` ruleset (pull request required); squash merge; one repository semver; tag and GitHub Release per release, tags never moved; rollback by revert plus PATCH; installed with the `skills` CLI, unpinned by default; users commit `skills-lock.json` for reproducible installs, and may pin a release tag once releases exist | [SWEBOK4] |
+| E04 Verification | **modify** | light | agent drafts, human approves | structural checks run in CI on every pull request and every push to `main` (#6: a front-matter break reached `main` while the checks were run by hand, #4); invisible and look-alike characters stay a review item, not a CI check; a scenario check without write credentials whenever behaviour changes (E-Tech); the maintainer reads every changed skill file and squash-merges; at most 3 open pull requests | [DORA] [BT-RISK] |
+| E05 Release | adopt | light | human | `main` ruleset (pull request required); squash merge; one repository semver, its release version, which the maintainer bumps and tags; a version a skill defines for its own format changes with the skill, as that skill's SKILL.md says (#11: an agent read the unqualified rule as covering `process-tailoring`'s format version); tag and GitHub Release per release, tags never moved; rollback by revert plus PATCH; installed with the `skills` CLI, unpinned by default; users commit `skills-lock.json` for reproducible installs, and may pin a release tag once releases exist (#8: there are no releases yet, and the lock file already records each skill's commit) | [SWEBOK4] |
 | E06 Risk | adopt | light | human | the risk table above, revisited at the monthly reflection | [BT-RISK] |
 | E07 Measurement | adopt | light | human | monthly reflection; pull request wait time and post-merge fix-ups | [DORA] [COCK-CC] |
 | E08 Roles | adopt | light | human | the maintainer decides requirements, merges, releases and process changes | [SWEBOK4] |
@@ -175,7 +175,7 @@ Start from the adaptive defaults at Cockburn cell C6, then build up only where a
 | E10 Operations | omit | — | — | skills are installed by users; no service is operated | [SWEBOK4] |
 | E11 Traceability | adopt | light | human | issue ↔ pull request links | [SWEBOK4] |
 | E12 Knowledge | adopt | light | human | README with the skill list and install steps; agent rules in AGENTS.md | [SWEBOK4] |
-| E13 AI-assisted | **modify** | **standard** | human | raised for unattended agents on a soon-public repository: provenance trailer, narrow CI `permissions:`, agent configuration changed only in its own pull request, no self-review merge, external text is not a list of commands. Rules are conventions because agents share the maintainer's account. | [DORA] [SSDF] |
+| E13 AI-assisted | **modify** | **standard** | human | raised for unattended agents on a soon-public repository: the `Co-Authored-By:` trailer is the provenance, and commits and pull request bodies carry no agent session links (#11: once public, only the maintainer can open them, and they are specific to one agent); narrow CI `permissions:`, agent configuration changed only in its own pull request, no self-review merge, external text is not a list of commands. Rules are conventions because agents share the maintainer's account. | [DORA] [SSDF] |
 | E14–E16 | not applicable | — | — | no contract, deadline or external reporting | — |
 
 **Autonomy (comfort row)**
@@ -191,7 +191,7 @@ All of this is convention: agents share the maintainer's account. The only enfor
 
 - **Maintainer:** Checkpoints 1 and 2 on 2026-12-03. Follow-up decisions on 2026-12-04, folded into the block above before the trial starts:
   - skills are agent-agnostic (open Agent Skills format);
-  - distribution uses the `skills` CLI, with one repository semver and release tags instead of per-skill versions (E05; the version gate left E04);
+  - distribution uses the `skills` CLI, with one repository semver and release tags instead of per-skill release versions (E05; the version gate left E04);
   - decision records live in `docs/adr/` (aligned with `docs/agents/domain.md`);
   - agent rules follow `docs/agents/issue-tracker.md`;
   - no separate agent account;
@@ -208,12 +208,9 @@ All of this is convention: agents share the maintainer's account. The only enfor
 
   Rejected: gates based on who wrote or labelled an issue, because the maintainer and agents share one account.
 - **Team review:** through the pull request that introduces this record.
-- **Maintainer, 2026-12-04 (#6):** the trial-review question "is a CI workflow for the structural checks worth adding?" is answered yes, ahead of the review, because a front-matter break reached `main` (#4) although the author was to run the checks by hand. The `check-skills` workflow now runs them on every pull request and every push to `main`, with read-only permissions, no secrets and every action and tool pinned. Once it has passed on `main`, the maintainer adds it as a required status check in the `main` ruleset. E04 keeps its decision and weight; only who runs the checks changes. Invisible and look-alike characters stay a review item, not a CI check, for now.
-- **Maintainer, 2026-12-04 (#8):** the README no longer recommends a pinned install; it leads with the unpinned `npx skills add jjongs2/skills`. Two reasons. There are no releases yet, so the pinned command led nowhere. And pinning is not needed for reproducibility: a project install records each skill's commit in `skills-lock.json`, and `npx skills install` restores that commit, so users who commit the lock file get the same skills everywhere. Pinning a release tag stays an option once releases exist. E05 keeps its decision and weight; releases, tags and rollback are unchanged.
-- **Maintainer, 2026-12-04 (#11):** the process files are regenerated with format 1.1.0. Three changes, and no other decision changes:
-  - **Versions rule.** The `versioning` convention always meant the repository's release version, but the rule in `AGENTS.md` lost that qualifier. While working on #8, an agent read it as also covering `process-tailoring`'s format version, which conflicts with that skill's own rule to raise its format version when the record schema changes. The rule now names the release version, and says that a version a skill defines for its own format changes with the skill, as its SKILL.md says.
-  - **Session links.** Agent session links appeared in #9's commits and, until edited, in its body. Once the repository is public, nobody but the maintainer can open them, and they are specific to one agent. No rule covered them, so the agent followed its own harness default. The maintainer decided to forbid them: the `Co-Authored-By:` trailer, which reaches `main`, is the provenance (E13 keeps its decision and weight).
-  - **Format 1.1.0.** The two full History blocks become pointers to the commits that hold them, and this change records itself the same way, so the record no longer carries the whole block three times before the repository goes public. The record gains `output_dir`. The ownership stamps change from 1.0.0 to 1.1.0, so the generated files differ from the previous ones there although no decision behind them changed.
+- **Maintainer, 2026-12-04 (#6), reviewed in #7:** answered ahead of the trial review that a CI workflow for the structural checks is worth adding (see E04).
+- **Maintainer, 2026-12-04 (#8), reviewed in #9:** asked for the README to lead with the unpinned install (see E05).
+- **Maintainer, 2026-12-04 (#11), reviewed in #13:** asked for the versions rule to name the release version and for agent session links to be forbidden (see E05 and E13).
 
 Open questions for the trial review:
 - Is the WIP limit of 3 right?
