@@ -15,7 +15,7 @@ Format version: **1.0.0**. It versions the tailoring record schema and the gener
 
 Talk to the user in their language (see *Format rules* in [`references/interview.md`](references/interview.md) for the first message). The output language for generated files is decided separately at Checkpoint 1.
 
-**Keep messages short.** The user reads every message; long checkpoint messages get skimmed and approved unread. Aim for under 500 words per message: compact tables, one line per item, details only where the user must decide. Full reasoning belongs in the tailoring record, which the user can read in the PR.
+**Keep messages short.** The user reads every message; long checkpoint messages get skimmed and approved unread. Aim for under 500 words per message (agent rule lines shown verbatim at Checkpoint 2 don't count): compact tables, one line per item, details only where the user must decide. Full reasoning belongs in the tailoring record, which the user can read in the PR.
 
 ## Step 0. Resolve the target and the mode
 
