@@ -13,22 +13,26 @@ Agent skills in the open [Agent Skills](https://agentskills.io) format (`SKILL.m
 With the [`skills` CLI](https://github.com/vercel-labs/skills) (Node.js 22.20 or later):
 
 ```bash
-npx skills add jjongs2/skills@<version>
+npx skills add jjongs2/skills
 ```
 
-Use a version tag from [Releases](https://github.com/jjongs2/skills/releases). The CLI asks which skills to install and for which agents. To upgrade, run the same command with the new version. Common variants:
+The CLI asks which skills to install and for which agents, and installs them from `main`. Common variants:
 
 ```bash
-npx skills add jjongs2/skills@<version> --list            # list the skills
-npx skills add jjongs2/skills@<version> --skill <name> -g # one skill, for all projects
-npx skills add jjongs2/skills                             # track main (unreleased changes)
+npx skills add jjongs2/skills --list            # list the skills
+npx skills add jjongs2/skills --skill <name> -g # one skill, for all projects
+npx skills update                               # move installed skills to the latest main
 ```
+
+**Reproducible installs.** A project install records each skill's commit in `skills-lock.json`. Commit that file, and `npx skills install` restores the same commit on another machine or in CI.
+
+**Pinning a release.** Once [Releases](https://github.com/jjongs2/skills/releases) exist, you can also pin one: `npx skills add jjongs2/skills@vX.Y.Z`. There are no releases yet.
 
 Without Node.js, copy `skills/<name>/` into your agent's skills directory.
 
 ## Versions
 
-Releases are semver tags (`vX.Y.Z`) with notes in [GitHub Releases](https://github.com/jjongs2/skills/releases). Tags are never moved. `main` may be ahead of the latest release.
+Releases will be semver tags (`vX.Y.Z`) with notes in [GitHub Releases](https://github.com/jjongs2/skills/releases). Tags are never moved. `main` may be ahead of the latest release.
 
 ## Contributing
 
