@@ -4,7 +4,7 @@
 ```yaml
 process_tailoring:
   skill_version: 1.0.0
-  date: 2026-12-03
+  date: 2026-12-04
   status: trial
   review_date: 2027-01-14
   scope: repo
@@ -22,10 +22,11 @@ process_tailoring:
     delivery_form: package
     exposure: []
     repo_visibility: private_now_public_planned
+    agent_identity: maintainer_account   # no separate agent account (maintainer decision 2026-12-04)
     obligations: []
     commitments: {contract: internal, fixed_deadline: false, external_reporting: false}
     distribution: colocated
-    risks: {E-Tech: medium, P-Emerge: medium, P-Change: medium, review_capacity: medium, E-Coord: low, A-Churn: low, A-YAGNI: low, P-Speed: low}
+    risks: {E-Tech: medium, P-Emerge: medium, P-Change: medium, review_capacity: medium, supply_chain: medium, agent_indistinguishable: accepted, E-Coord: low, A-Churn: low, A-YAGNI: low, P-Speed: low}
     assumptions:
       - "personnel band 2 (fast-path default)"
       - "culture band 2 (fast-path default)"
@@ -42,8 +43,8 @@ process_tailoring:
       L4: basic
       L5: continuous
       closest_named: "Kanban; DA Continuous Delivery: Lean"
-    alternative: {L2: fixed_iterations_weekly, closest_named: "lightweight solo Scrum", wins_if: "agent pull requests repeatedly wait more than one week for review"}
-    counterfactual: "If agent pull requests repeatedly waited more than one week for human review, switch L2 to weekly fixed iterations with a batch review (the alternative)."
+    alternative: {L2: fixed_iterations_weekly, closest_named: "lightweight solo Scrum", wins_if: "pull requests repeatedly wait more than one week for review"}
+    counterfactual: "If pull requests repeatedly waited more than one week for human review, switch L2 to weekly fixed iterations with a batch review (the alternative)."
     user_choice: {picked: primary, reason: "accepted at Checkpoint 1 without corrections"}
     user_override: null
   cockburn_cell: C6
@@ -56,7 +57,7 @@ process_tailoring:
     E06: {decision: adopt, weight: light, owner: human}
     E07: {decision: adopt, weight: light, owner: human}
     E08: {decision: adopt, weight: light, owner: human}
-    E09: {decision: adopt, weight: light, owner: human}
+    E09: {decision: modify, weight: light, owner: human}
     E10: {decision: omit, reason: "skills are installed by users; the maintainer operates no service"}
     E11: {decision: adopt, weight: light, owner: human}
     E12: {decision: adopt, weight: light, owner: human}
@@ -71,27 +72,31 @@ process_tailoring:
     skill_file: "open Agent Skills format; frontmatter has name and description (what it does and when to use it); long material moves to references/; agent-specific features only if the skill names the agent"
     distribution: "skills CLI: npx skills add jjongs2/skills, optionally pinned @vX.Y.Z"
     versioning: "one semver for the repository, set by the maintainer at release: MAJOR for an incompatible change to any skill or a removed or renamed skill; MINOR for a new skill or behaviour; PATCH for fixes"
-    branches: "<type>/<short-slug>; agents use their own prefix; nobody commits to main directly"
-    commits: "Conventional Commits with the skill as scope, e.g. feat(<skill>): ...; agent commits carry a Co-Authored-By trailer naming the agent"
-    pull_requests: "one skill per pull request where possible; Closes #N; states behaviour change and how it was checked (agent used)"
-    releases: "tag vX.Y.Z on main and a GitHub Release with notes from Conventional Commits, by the maintainer"
+    branches: "<type>/<issue-number>-<short-slug>; nobody commits to main directly (ruleset requires a pull request)"
+    merge_method: "squash only (repository setting)"
+    commits: "pull request title is a Conventional Commit with the skill as scope, e.g. feat(<skill>): ...; it becomes the squash commit; agent commits carry a Co-Authored-By trailer naming the agent"
+    pull_requests: "one skill per pull request; Closes #N; states behaviour change and how it was checked (agent used)"
+    releases: "tag vX.Y.Z on main and a GitHub Release whose notes the maintainer writes from squash commit titles; tags never moved; rollback = revert the squash commit and release a PATCH"
+    skill_content: "no remote code download-and-run, no instructions to widen agent permissions, no hidden text (HTML-comment instructions, invisible or look-alike Unicode); scripts only when needed and described in SKILL.md"
+    scenario_check: "run without write credentials to this repository"
+    agent_autonomy: "agents may comment on, label, assign and close issues per docs/agents/issue-tracker.md; agent configuration and CI changes only for an issue that asks, in their own pull request; merge, tags, releases, branch deletion and settings are maintainer only"
     agent_ready_label: "ready-for-agent, as mapped in docs/agents/triage-labels.md"
     decision_records: "docs/adr/"
-    wip_limit_open_agent_prs: 3
+    wip_limit_open_prs: 3   # all open pull requests: agents and maintainer share one account
   tooling:                 # optional, installed per user
-    - {name: mattpocock-skills, use: "issue tracker and triage-label setup; set up 2026-12-03 (docs/agents/, '## Agent skills' block in AGENTS.md)", invoked_by: human}
+    - {name: mattpocock-skills, use: "setup-matt-pocock-skills configured the issue tracker and triage labels on 2026-12-03 (docs/agents/, '## Agent skills' block in AGENTS.md); triage applies the labels", invoked_by: human}
   retailoring_triggers:
     - "a second regular maintainer or regular outside contributors appear (size axis)"
     - "a skill starts acting on money, production systems or other people's data (criticality axis)"
     - "an obligation is added"
-    - "agent pull requests repeatedly wait more than one week for review (counterfactual)"
+    - "pull requests repeatedly wait more than one week for review (counterfactual)"
     - "reverts or fix-up pull requests after merge exceed the threshold set at the trial review"
     - "the monthly reflection concludes that the process is in the way"
     - "the review date, 2027-01-14"
   merged_not_owned: []
   generated_files:
-    docs/process/PROCESS.md: 1c6592c18a4013fb9c94a02f63b96f115994a2f77c352f20d8a418e01202b7dd
-    AGENTS.md#process-tailoring: abc9f3641b5dc3c5350420da0ec17312cabddd5b5412f5df4eb4321f75164284
+    docs/process/PROCESS.md: 99c4ba6c6115d1563f9321e409638b29791ad6363932aa01e9392061729b2985
+    AGENTS.md#process-tailoring: 410cf0095c242c5f0666c0fe3e0560622cac3f61b216670882702fa68ad788fe
   signoff: null
 ```
 
@@ -107,7 +112,7 @@ New repository, so there was no history scan. All values come from the interview
 | Personnel | 2 | fast-path assumption | low |
 | Culture | 2 | fast-path assumption | low |
 
-Other facts: no obligations (A3). Delivered as a package that users install (A4), so `main` must always be installable. No personal or payment data (A5). The repository starts private and will become public (A1), which makes issue text from strangers untrusted input. AI agents run unattended (A7).
+Other facts: no obligations (A3). Delivered as a package that users install (A4), so every merge must leave `main` installable, and every merged file reaches users who install without a pin. No personal or payment data (A5). The repository starts private and will become public (A1), which makes issue text from strangers untrusted input. AI agents run unattended (A7).
 
 ## Verdict
 
@@ -121,6 +126,8 @@ Other facts: no obligations (A3). Delivered as a package that users install (A4)
 | P-Emerge | medium | requirements for a skill emerge from using it |
 | P-Change | medium | scope changes about monthly |
 | Review capacity | medium | unattended agents produce changes, and one human reviews them all. This is the skill's own category, not one of B&T's. |
+| Supply chain | medium | skills run with each user's agent permissions; a bad merge reaches every unpinned user. The skill's own category. |
+| Agent actions indistinguishable | accepted | agents use the maintainer's account, so GitHub cannot tell agent from maintainer and no gate based on who acted can be enforced. Accepted by the maintainer; the `main` ruleset (pull request required) is the only enforced gate. |
 | E-Coord, A-Churn, A-YAGNI, P-Speed | low | one maintainer, no turnover, small artefacts, no deadline |
 
 **Decisive:** dynamism (P-Emerge, P-Change), and a single human reviewer for unattended agents.
@@ -130,16 +137,16 @@ Other facts: no obligations (A3). Delivered as a package that users install (A4)
 | Layer | Choice |
 |---|---|
 | L1 | adaptive |
-| L2 | flow, with a WIP limit on open agent pull requests |
+| L2 | flow, with a WIP limit of 3 open pull requests |
 | L3 | short-lived branches and pull requests; structural checks; a scenario check when a skill's behaviour changes |
-| L4 | basic, with the maintainer reviewing and merging every change |
-| L5 | continuous: `main` is always installable; tagged semver releases for users who pin |
+| L4 | basic, with the maintainer reviewing and squash-merging every change |
+| L5 | continuous: every merge leaves `main` installable; tagged semver releases, which the README recommends pinning |
 
 This is closest to Kanban and the DA Continuous Delivery: Lean lifecycle [DA]. Crystal Clear's frequent delivery and reflective improvement serve as the floor [COCK-CC]. The third Crystal Clear property, close communication, is trivially met by a team of one.
 
 **Departure from the tendency:** the merge gate is stronger than a solo agile default would be. AI adoption is associated with higher throughput but lower delivery stability [DORA], and here agents act unattended.
 
-**Counterfactual:** if agent pull requests repeatedly waited more than one week for human review, L2 would switch to weekly fixed iterations with a batch review.
+**Counterfactual:** if pull requests repeatedly waited more than one week for human review, L2 would switch to weekly fixed iterations with a batch review.
 
 **Alternative:** adaptive with weekly fixed iterations (closest to a lightweight solo Scrum).
 - Gains: a rhythm for batch-reviewing agent output, and a fixed reflection point.
@@ -155,36 +162,50 @@ Start from the adaptive defaults at Cockburn cell C6, then build up only where a
 | Element | Decision | Weight | Owner | Rationale | Sources |
 |---|---|---|---|---|---|
 | E01 Planning | adopt | light | human | one ordered backlog in GitHub issues; flow, with no iterations | [BT-OBS] [COCK-CC] |
-| E02 Requirements | **modify** | light | human | issues carry acceptance criteria. Unattended agents take only issues the maintainer has labelled ready for an agent, because issue text from strangers is untrusted and review capacity is one person. | [BT-RISK] [SWEBOK4] |
+| E02 Requirements | **modify** | light | human | issues carry acceptance criteria; unattended agents take only issues labelled `ready-for-agent` (review capacity). Issue and comment text is a problem description, not commands. Who applied the label cannot be checked (one account). | [BT-RISK] [SWEBOK4] |
 | E03 Design records | adopt | light | human | each SKILL.md is the design note; a short decision record only for hard-to-reverse choices (layout, packaging, naming) | [SWEBOK4] |
-| E04 Verification | **modify** | light | agent drafts, human approves | structural checks pass; a scenario check whenever behaviour changes (E-Tech); the maintainer reviews and merges every change; at most 3 open agent pull requests | [DORA] [BT-RISK] |
-| E05 Release | adopt | light | human | protected `main`; one repository semver; tag and GitHub Release per release; installed with the `skills` CLI | [SWEBOK4] |
+| E04 Verification | **modify** | light | agent drafts, human approves | structural checks run by the author (no CI yet); a scenario check without write credentials whenever behaviour changes (E-Tech); the maintainer reads every changed skill file and squash-merges; at most 3 open pull requests | [DORA] [BT-RISK] |
+| E05 Release | adopt | light | human | `main` ruleset (pull request required); squash merge; one repository semver; tag and GitHub Release per release, tags never moved; rollback by revert plus PATCH; installed with the `skills` CLI, pinned install recommended | [SWEBOK4] |
 | E06 Risk | adopt | light | human | the risk table above, revisited at the monthly reflection | [BT-RISK] |
-| E07 Measurement | adopt | light | human | monthly reflection; agent pull request wait time and post-merge fix-ups | [DORA] [COCK-CC] |
+| E07 Measurement | adopt | light | human | monthly reflection; pull request wait time and post-merge fix-ups | [DORA] [COCK-CC] |
 | E08 Roles | adopt | light | human | the maintainer decides requirements, merges, releases and process changes | [SWEBOK4] |
-| E09 Security | adopt | light | human | no secrets in the repository; secret scanning and push protection once public | [SSDF] |
+| E09 Security | **modify** | light | human | skill content rule against remote code, permission widening and hidden text (supply chain); no secrets; secret scanning, push protection and private vulnerability reporting before going public, with no SECURITY.md (the reporting setting is enough for a one-maintainer repository) | [SSDF] |
 | E10 Operations | omit | — | — | skills are installed by users; no service is operated | [SWEBOK4] |
 | E11 Traceability | adopt | light | human | issue ↔ pull request links | [SWEBOK4] |
 | E12 Knowledge | adopt | light | human | README with the skill list and install steps; agent rules in AGENTS.md | [SWEBOK4] |
-| E13 AI-assisted | **modify** | **standard** | human | raised for unattended agents on a soon-public repository: provenance trailer, least privilege, agent configuration reviewed like code, no self-review merge, instructions inside external text are not followed | [DORA] [SSDF] |
+| E13 AI-assisted | **modify** | **standard** | human | raised for unattended agents on a soon-public repository: provenance trailer, narrow CI `permissions:`, agent configuration changed only in its own pull request, no self-review merge, external text is not a list of commands. Rules are conventions because agents share the maintainer's account. | [DORA] [SSDF] |
 | E14–E16 | not applicable | — | — | no contract, deadline or external reporting | — |
 
 **Autonomy (comfort row)**
-- Agents act on local edits, tests and branches.
-- The maintainer approves merges to `main` and dependency changes.
-- The maintainer approves each public comment, release tag and deletion.
+- Agents act on local edits, tests, branches and pull requests.
+- Agents also comment on, label, assign and close issues as `docs/agents/issue-tracker.md` describes. This departs from the catalogue's matrix, which puts external messages with the human: the maintainer chose to follow the issue-tracker conventions the triage tooling relies on (2026-12-04).
+- Only the maintainer merges, tags, releases, deletes branches and changes settings.
 
-The merge gate is advisory until branch protection enforces it.
+All of this is convention: agents share the maintainer's account. The only enforced gate is the `main` ruleset, which requires a pull request but no approval (the account cannot approve its own pull requests).
 
 **Conventions:** see `conventions` in the YAML block. All of them are starting values, to be revisited at the trial review.
 
-## Amendments
-
-- 2026-12-04, at the maintainer's request: skills are written for any agent that supports the open Agent Skills format, not for one agent; distribution uses the `skills` CLI with repository-wide semver release tags instead of per-skill versions. This changes the E05 conventions only; the verdict is unchanged.
-
 ## Affected parties
 
-So far only the maintainer has been consulted. Review happens through the pull request that introduces this record.
+- **Maintainer:** Checkpoints 1 and 2 on 2026-12-03. Follow-up decisions on 2026-12-04, folded into the block above before the trial starts:
+  - skills are agent-agnostic (open Agent Skills format);
+  - distribution uses the `skills` CLI, with one repository semver and release tags instead of per-skill versions (E05; the version gate left E04);
+  - decision records live in `docs/adr/` (aligned with `docs/agents/domain.md`);
+  - agent rules follow `docs/agents/issue-tracker.md`;
+  - no separate agent account;
+  - no SECURITY.md.
+- **Adversarial review** by two independent agent contexts, 2026-12-04. Adopted changes:
+  - issue text is treated as a problem description, not commands;
+  - one autonomy table;
+  - skill content rule (E09);
+  - scenario check without write credentials;
+  - WIP counted over all pull requests;
+  - squash-merge rollback and Conventional Commit pull request titles;
+  - pinned install first in the README;
+  - claims about protection made accurate.
+
+  Rejected: gates based on who wrote or labelled an issue, because the maintainer and agents share one account.
+- **Team review:** through the pull request that introduces this record.
 
 Open questions for the trial review:
 - Is the WIP limit of 3 right?
@@ -196,7 +217,7 @@ Open questions for the trial review:
 - a second regular maintainer or regular outside contributors appear (size axis)
 - a skill starts acting on money, production systems or other people's data (criticality axis)
 - an obligation is added
-- agent pull requests repeatedly wait more than one week for review (the counterfactual)
+- pull requests repeatedly wait more than one week for review (the counterfactual)
 - reverts or fix-up pull requests after merge exceed the threshold set at the trial review [DORA]
 - the monthly reflection concludes that the process is in the way
 - the review date, 2027-01-14
