@@ -73,6 +73,6 @@ Map: start from the second answer (almost none → 1, some → 2, about a third 
 
 ## Privacy
 
-- Record only bands and the short reason, never who is at what level, never raw proportions.
-- Never use the label "Level −1" or ask about unwillingness to collaborate.
+- Record only bands and the short reason, never who is at what level, never raw proportions. Leave people's names out of the record and of rationale drawn from free-text answers (A8); use roles.
+- Never use the label "Level -1" or ask about unwillingness to collaborate.
 - The tailoring record is committed to the repository; write nothing there you would not show every teammate and every future hire.

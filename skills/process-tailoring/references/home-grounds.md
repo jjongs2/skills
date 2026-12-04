@@ -58,7 +58,7 @@ Principle carried into Step 4 [BT-OBS]: **build the method up, don't tailor it d
 3. Risk table from step 1.
 4. **Decisive axes or risks** (1–2), named before the verdict.
 5. Verdict: the recommended layered combination ([`lifecycle-layers.md`](lifecycle-layers.md)). If it departs from the reading tendency, one sentence on why.
-6. **Counterfactual**: "If ⟨axis/risk⟩ became ⟨value⟩, the verdict would flip to ⟨alternative⟩."
+6. **Counterfactual**: "If <axis or risk> became <value>, the verdict would flip to <alternative>."
 7. Citations: only keys present in [`sources.md`](sources.md).
 
 ## Where an AI agent sits on the axes

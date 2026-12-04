@@ -75,7 +75,7 @@ URLs:
 
 | Claim | Status | Detail |
 |---|---|---|
-| Book citation | **Verified** | Boehm, Lane, Koolmanojwong and Turner, *The Incremental Commitment Spiral Model: Principles and Practices for Successful Systems and Software Development*, Addison-Wesley, © 2014. ISBN 978-0-321-80822-6. The user wrote "...for Successful Systems and Software"; the publisher's full title ends in "...Systems and Software **Development**". |
+| Book citation | **Verified** | Boehm, Lane, Koolmanojwong and Turner, *The Incremental Commitment Spiral Model: Principles and Practices for Successful Systems and Software Development*, Addison-Wesley, © 2014. ISBN 978-0-321-80822-6. The research brief gave the title as ending "...Systems and Software"; the publisher's full title ends in "...Systems and Software **Development**". |
 | Four principles | **Verified** | (1) Stakeholder value-based guidance; (2) Incremental commitment and accountability; (3) Concurrent multidiscipline engineering; (4) Evidence- and risk-based decisions. These are Part I, chapters 1 to 4, of the book. The book stresses that "principles trump diagrams". |
 | Phases | **Verified** | Stage I (Incremental Definition) has the **Exploration** (ch. 6), **Valuation** (ch. 7) and **Foundations** (ch. 8) phases. Stage II (Incremental Development and Evolution) has **Development** (ch. 9) and **System Production and Operations** (ch. 10). In Stage II, Development of increment N+1 runs alongside Operations of increment N. |
 | Commitment reviews and risk-based decisions | **Verified** | Each phase ends with a commitment review: Exploration, Valuation, Foundations, Development, then Operations1/Development2 and so on. At each review, stakeholders weigh the **feasibility evidence**, which is treated as a first-class deliverable, gets independent expert review, and has its shortfalls treated as risks. The risk then sets the decision. **Negligible** risk means proceed, possibly skipping the next phase. **Acceptable** risk means proceed. **High but addressable** risk means do more work in the current phase. **Too high or unaddressable** risk means adjust scope or priorities, or discontinue. The book's phased-view figure says each decision point is an opportunity to proceed, merge phases, backtrack or terminate. |
@@ -103,7 +103,7 @@ Note: Boehm's single-author "Get Ready for Agile Methods, with Care" (*IEEE Comp
 URLs:
 - https://www.oreilly.com/library/view/balancing-agility-and/0321186125/ch05.html (chapter title)
 - https://api.crossref.org/works/10.1109%2FMC.2003.1204376 (article metadata)
-- https://pdfs.semanticscholar.org/5c0f/2b8c2a3167879644ccdea90b8054f660fb1f.pdf (KU EECS810 slides reproducing chapter 5 figure, steps and risk lists)
+- A cached copy of KU EECS810 course slides reproducing the chapter 5 figure, steps and risk lists (link omitted; third-party copy)
 - https://people.eecs.ku.edu/~hossein/810/Readings/Stu-Workshops/Underwood-agility-vs-discipline.pdf (corroborating deck)
 - https://doi.org/10.1109/MC.2003.1204376 (the IEEE Computer article; full text not read)
 

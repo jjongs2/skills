@@ -1,6 +1,6 @@
 # Rendering the templates
 
-Reference for Step 5. Notes per file in [`../templates/`](../templates/). `{{…}}` marks a placeholder; replace every one or drop its line. The only HTML comments a rendered file keeps are the ownership stamp and, in the agent instruction file, the section markers.
+Reference for Step 5. Notes per file in [`../templates/`](../templates/). `{{…}}` marks a placeholder; replace every one or drop its line. `{{version}}` is the format version in SKILL.md; `{{output_dir}}` is the record's `output_dir` (`docs/process` unless *Published docs* in [`repo-hosts.md`](repo-hosts.md) chose otherwise). The only HTML comments a rendered file keeps are the ownership stamp and, in the agent instruction file, the section markers.
 
 **All files.** Render every heading and sentence in the output language. Write rules the team can follow, not theory. Length follows weight: on the fast path or a light cell (C6, D6) aim for about one page; drop sections whose element was omitted.
 
@@ -8,7 +8,7 @@ Reference for Step 5. Notes per file in [`../templates/`](../templates/). `{{…
 
 **tailoring-record.md.** Starts with the YAML block (schema in [`tailoring-procedure.md`](tailoring-procedure.md)); prose follows in the output language and cites only keys from [`sources.md`](sources.md).
 
-**definition-of-ready-done.md.** Checklists only, each item observable. Weight comes from E02 (Ready) and E04 (Done). Mark items required by a locked element as "required by ⟨obligation⟩".
+**definition-of-ready-done.md.** Checklists only, each item observable. Weight comes from E02 (Ready) and E04 (Done). Mark items required by a locked element as "required by <obligation>".
 
 **transition-plan.md.** Brownfield only. Start from what the team does now and change in small steps.
 

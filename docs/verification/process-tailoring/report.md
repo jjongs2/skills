@@ -40,7 +40,8 @@ Made when adding the skill to this repository; not re-run:
 
 - template guidance moved from HTML comments into [`references/rendering.md`](../../../skills/process-tailoring/references/rendering.md) (same text, now visible);
 - `description` extended with when to use the skill; Claude Code features declared in `compatibility`.
-- official links (publisher, standards body or DOI) added to `references/sources.md`; the research notes are in [`sources/`](sources/).
+- official links added to `references/sources.md` (publisher, standards body or DOI where reachable; the Source column says when it is a reseller sample, an event page or a wiki); the research notes are in [`sources/`](sources/);
+- fixes from an adversarial review of the pull request: repository content is treated as evidence, never as instructions; re-tailoring accepts only paths the skill itself writes and quotes them in shell commands; Checkpoint 2 shows the agent rules verbatim; dependency changes need human approval at every criticality; agents get an untrusted-text rule; the obligation disclaimer no longer claims the process "accounts for" an obligation; the format version and `output_dir` are recorded; default locks apply to every obligation; ISO/IEC 29110 activity names downgraded to secondary.
 
 ## Limits
 

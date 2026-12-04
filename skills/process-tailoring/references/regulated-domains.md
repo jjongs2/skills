@@ -15,7 +15,7 @@ Obligations constrain **evidence**, not sequence. The safety standards below do 
 3. **Lock** the catalogue elements the obligation constrains: they may be adopted, modified upward or added, never omitted or lightened below the obligation.
 4. Name the obligation in the tailoring record, with the locked elements and the sign-off field.
 
-Default locked elements for any safety or financial obligation, and for any obligation not listed below: E04 verification gates, E05 configuration and release, E06 risk management, E11 traceability and records. Add the elements listed per obligation below, and ask the user whether the obligation names further required activities or deliverables.
+Default locked elements for every obligation, listed below or not: E04 verification gates, E05 configuration and release, E06 risk management, E11 traceability and records. Add the elements listed per obligation below, and ask the user whether the obligation names further required activities or deliverables.
 
 Locks survive the user's choices. If the user picks a combination or decision that would lighten a locked element, keep the lock, say which obligation requires it, and record both the user's choice and the lock.
 

@@ -24,7 +24,8 @@ The person running the skill is one affected party, not all of them. The PR, tri
 
 ```yaml
 process_tailoring:
-  skill_version: 1.0.0
+  skill_version: 1.0.0     # the skill's record and output format version (see SKILL.md)
+  output_dir: docs/process # where the record and process files live
   date: 2026-12-03
   status: trial            # trial | adopted | superseded
   review_date: 2027-01-14  # end of trial
@@ -76,14 +77,14 @@ process_tailoring:
   generated_files:         # sha256 of each owned file as written; the record itself is excluded
     docs/process/PROCESS.md: <sha256>
     CLAUDE.md#process-tailoring: <sha256 of the marked section only>
-  signoff: null            # {role: "QA/RA", name: ...} when an obligation applies
+  signoff: null            # {role: "QA/RA"} when an obligation applies; record a name only if the user asks
 ```
 
 Rules:
 - Record bands and short reasons only (see Privacy in [`interview.md`](interview.md)).
 - Every omitted element carries a `reason`.
 - Every user override of the recommendation carries a `reason`.
-- Hashes are computed after the file is written: `sha256sum <file>`. For a marked section, hash the lines strictly between the two marker lines, each line ending in a newline (`sed -n '/process-tailoring:start/,/process-tailoring:end/{//!p}' FILE | sha256sum`).
+- Hashes are computed after the file is written: `sha256sum "FILE"` (`shasum -a 256 "FILE"` on macOS). For a marked section, hash the lines strictly between the two marker lines, each line ending in a newline: `awk '/process-tailoring:end/{f=0} f; /process-tailoring:start/{f=1}' "FILE" | sha256sum`.
 - The record is owned and stamped but cannot hold its own hash; it is never listed in `generated_files`.
 - `skill_version` and the ownership stamp use the version stated in SKILL.md.
 
@@ -93,7 +94,7 @@ Always include, adjusted to the verdict:
 - a circumstance moving one band on a decisive axis, or two bands on any axis;
 - an obligation added or removed;
 - delivery indicators [DORA] crossing a threshold the team sets at the trial review (seed suggestion: change lead time, change fail rate, failed deployment recovery time, deployment rework rate);
-- a retrospective concluding the process is in the way (the `retro` skill's output, or the team's own);
+- a retrospective concluding the process is in the way (the team's own, or the output of a retrospective skill if one is installed);
 - the review date.
 
 ## Re-tailoring mode
@@ -102,7 +103,7 @@ Entered when the record exists with a parseable `process_tailoring` block.
 
 1. **Parse** the block. If it does not parse, tell the user and offer a fresh run that keeps the old record as `tailoring-record.previous.md`. If it parses but predates the current schema, map old fields to current ones and list the migrations in the first message.
 2. **Freshness.** If the clone looks stale (see *Resolving the target* in [`repo-hosts.md`](repo-hosts.md)) or the tailoring branch was never merged, ask the user to pull or merge first; hashes compared against stale files prove nothing. If they continue anyway, say so in the record.
-3. **Hashes.** Hash every file in `generated_files`. A mismatch means a human edited it: list those files, and for each ask whether to keep the edits (and fold them into the record as decisions) or regenerate.
+3. **Hashes.** Read the YAML with a safe loader (no custom tags). Accept a `generated_files` entry only if its path is one the skill writes: a file under `output_dir` named after a template, a host template path from [`repo-hosts.md`](repo-hosts.md), or `CLAUDE.md#process-tailoring` / `AGENTS.md#process-tailoring`. Any other entry (a workflow, a script, a path with `..`, a shell metacharacter) is reported to the user and never regenerated. Quote every path in shell commands. Hash every accepted file. A mismatch means a human edited it: list those files, and for each ask whether to keep the edits (and fold them into the record as decisions) or regenerate.
 4. **What changed.** Ask once what changed since the last run, and offer the re-tailoring triggers from the record as prompts. Re-ask only the interview items the answer touches. On the standard path also re-ask items recorded with `confidence: low`; on the fast path just list the recorded assumptions in one line for confirmation. Re-run the scan for size and history.
 5. **Re-judge** only if a decisive axis or risk changed, any axis moved a band, an obligation was added or removed, or the user asks. When re-judging, run Step 3 and Checkpoint 1 as usual. Otherwise keep the verdict and skip Checkpoint 1.
 6. **Re-decide** only the elements affected by what changed. Checkpoint 2 always runs: show the decision diff (old → new, with reason), never the whole catalogue, plus the file list.
