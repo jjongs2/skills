@@ -1,8 +1,7 @@
 name: check-skills
 
-# Fails when a skill would not install, or would break after install:
-# front matter, name and directory, discovery by the skills CLI, and
-# relative links. The checks live in .github/check-skills/.
+# Structural checks for skills; what they cover is in docs/process/PROCESS.md
+# (Verify). The script and its tests live in .github/check-skills/.
 
 on:
   pull_request:

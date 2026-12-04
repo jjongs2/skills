@@ -66,24 +66,24 @@ async function installWithCli(root) {
     const cli = fileURLToPath(import.meta.resolve("skills/bin/cli.mjs"));
     const args = [cli, "add", resolve(root), "--skill", "*", "--agent", "universal", "--yes", "--copy", "--json"];
     const env = { ...process.env, DISABLE_TELEMETRY: "1", DO_NOT_TRACK: "1" };
-    const { stdout, stderr } = await new Promise((done) => {
+    // The CLI exits non-zero when it installs nothing; its JSON output still says why.
+    const { stdout, stderr } = await new Promise((resolveRun) => {
       execFile(process.execPath, args, { cwd: project, env, timeout: 120_000 }, (_err, stdout, stderr) =>
-        done({ stdout, stderr }),
+        resolveRun({ stdout, stderr }),
       );
     });
     let results;
     try {
       results = JSON.parse(stdout);
     } catch {
-      return { error: `the skills CLI gave no result: ${stderr.trim() || stdout.trim()}` };
+      return { installed: null, error: `the skills CLI gave no result: ${stderr.trim() || stdout.trim()}` };
     }
     const installed = new Set(results.filter((r) => r.status === "installed").map((r) => r.name));
     // "No valid skills found" is explained by the per-skill failures.
     const error = results
       .filter((r) => r.status === "failed" && !r.name && !/^No valid skills found/.test(r.error ?? ""))
-      .map((r) => r.error)
-      .join("; ");
-    return { installed, error };
+      .map((r) => r.error);
+    return { installed, error: error.length > 0 ? error.join("; ") : null };
   } finally {
     await rm(project, { recursive: true, force: true });
   }
@@ -175,9 +175,9 @@ export async function checkRepo(root) {
   const failures = [];
   const wellFormed = [];
   for (const dir of await listDirs(join(root, "skills"))) {
-    const own = await checkSkillFile(root, dir);
-    failures.push(...own);
-    if (own.length === 0) wellFormed.push(dir);
+    const skillFailures = await checkSkillFile(root, dir);
+    failures.push(...skillFailures);
+    if (skillFailures.length === 0) wellFormed.push(dir);
   }
 
   // Only skills that pass the checks above can be discovered; a skill that
@@ -185,8 +185,9 @@ export async function checkRepo(root) {
   if (wellFormed.length > 0) {
     const { installed, error } = await installWithCli(root);
     if (error) failures.push({ file: "skills/", message: error });
-    for (const dir of wellFormed) {
-      if (installed && !installed.has(dir)) {
+    // When the CLI gave no result, the error above already says so.
+    for (const dir of installed ? wellFormed : []) {
+      if (!installed.has(dir)) {
         failures.push({
           file: `skills/${dir}/SKILL.md`,
           message: "not discovered: the skills CLI does not install this skill",

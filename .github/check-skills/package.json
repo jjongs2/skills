@@ -4,7 +4,7 @@
   "description": "Structural checks for the skills in this repository; run by .github/workflows/check-skills.yml.",
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.20.0"
   },
   "scripts": {
     "check": "node check.mjs ../..",

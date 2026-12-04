@@ -39,7 +39,7 @@ One maintainer works with AI agents, some of which run unattended. Work flows co
      - the `skills` CLI does not discover a skill under `skills/`;
      - a relative link in a Markdown file points to a missing file. External URLs are not checked, nor are links in a skill's `templates/`, which resolve where the template is rendered.
 
-     Run the same checks before pushing: `cd .github/check-skills && npm ci && npm run check`.
+     Run the same checks before pushing: `cd .github/check-skills && npm ci --ignore-scripts && npm run check`.
    - every file a skill names exists. CI checks Markdown links only.
    - if the skill's behaviour changed, it was run once on a representative scenario. The run happens somewhere without write credentials to this repository. The pull request names the agent and says what happened.
    - the maintainer has read every changed file under `skills/` (see *Skill content* below) and reviewed the change against the issue. An agent's review of its own work never counts as the review.

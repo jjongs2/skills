@@ -20,6 +20,10 @@ description: "Does a thing. Use when the user asks for the thing."
 # Good skill
 `;
 
+function assertHasFailure(failures, predicate) {
+  assert.ok(failures.some(predicate), JSON.stringify(failures, null, 2));
+}
+
 // Make a throwaway repository from a map of relative path -> file content.
 async function makeRepo(t, files) {
   const root = await mkdtemp(join(tmpdir(), "check-skills-"));
@@ -47,15 +51,9 @@ description: Recommend a process. Use when the user asks: at the start of a proj
 ---
 `,
   });
-  const failures = await checkRepo(root);
-  assert.ok(
-    failures.some(
-      (f) =>
-        f.file === "skills/broken/SKILL.md" &&
-        f.line === 3 &&
-        /front matter does not parse/.test(f.message),
-    ),
-    JSON.stringify(failures, null, 2),
+  assertHasFailure(
+    await checkRepo(root),
+    (f) => f.file === "skills/broken/SKILL.md" && f.line === 3 && /front matter does not parse/.test(f.message),
   );
 });
 
@@ -74,14 +72,11 @@ test("a name that differs from its directory fails", async (t) => {
   const root = await makeRepo(t, {
     "skills/dir-name/SKILL.md": goodSkill, // name: good-skill
   });
-  const failures = await checkRepo(root);
-  assert.ok(
-    failures.some(
-      (f) =>
-        f.file === "skills/dir-name/SKILL.md" &&
-        /name "good-skill" differs from its directory "dir-name"/.test(f.message),
-    ),
-    JSON.stringify(failures, null, 2),
+  assertHasFailure(
+    await checkRepo(root),
+    (f) =>
+      f.file === "skills/dir-name/SKILL.md" &&
+      /name "good-skill" differs from its directory "dir-name"/.test(f.message),
   );
 });
 
