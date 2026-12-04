@@ -1,6 +1,6 @@
 # Tailoring procedure and record
 
-Reference for Step 5 (writing the record) and for re-tailoring mode.
+Reference for Step 5 (writing the record), for re-tailoring mode, and for raising the format version.
 
 ## Grounding of the skill's steps
 
@@ -117,6 +117,20 @@ Only after the user agrees (re-tailoring step 1). For each full block in `## His
 
 Convert in the re-tailoring's own commit, so the review shows it.
 
+## Format versions
+
+The format version in SKILL.md is raised by what a later run must do when it reads an older record or older generated files. Re-tailoring step 1 compares the record's `skill_version` with it and does what the row says for each level that differs.
+
+| Level | When | What a later run does |
+|---|---|---|
+| MAJOR | an old record can no longer be read as is: a field removed or renamed, or its meaning changed | maps old fields to current ones and lists the migrations in the first message |
+| MINOR | the structure grows or changes, but an old record still reads as is (a new History entry form, an optional field, a new template section) | reads the record as is, and writes the current structure at steps 7 and 8 |
+| PATCH | same structure, but a template's wording changes the generated text | says in the first message that regenerating changes the files although no decision changed, so the change is not taken for a human edit; Checkpoint 2's file list marks those files *regenerate (format <old> → <new>)* |
+| unchanged | nothing the skill generates changes (references, sources, interview wording) | nothing |
+
+- A record older by a MAJOR or MINOR step also gets the PATCH notice: every owned file's stamp carries the version, so its text changes at least there.
+- A record newer than the skill: say so and ask before writing, since this run may drop what it does not know.
+
 ## Re-tailoring triggers
 
 Always include, adjusted to the verdict:
@@ -130,11 +144,7 @@ Always include, adjusted to the verdict:
 
 Entered when the record exists with a parseable `process_tailoring` block.
 
-1. **Parse** the block. If it does not parse, tell the user and offer a fresh run that keeps the old record as `tailoring-record.previous.md`. Then compare its `skill_version` with the format version in SKILL.md and act on the levels that differ, as the table there says:
-   - MAJOR older: map old fields to current ones and list the migrations in the first message.
-   - MINOR older: read the record as is; write the current structure at steps 7 and 8.
-   - any level older: say in the first message that regenerated files will change (at least their stamps) although no decision changed. Checkpoint 2's file list marks those files *regenerate (format <old> → <new>)*.
-   - newer than the skill: say so and ask before writing, since this run may drop what it does not know.
+1. **Parse** the block. If it does not parse, tell the user and offer a fresh run that keeps the old record as `tailoring-record.previous.md`. Then compare its `skill_version` with the format version in SKILL.md and do what *Format versions* says for each level that differs.
 
    If `## History` holds full blocks, say how many and how many lines they take, and offer to convert them to pointers (see *Converting full blocks*). Convert only if the user agrees; otherwise leave them as they are.
 2. **Freshness.** If the clone looks stale (see *Resolving the target* in [`repo-hosts.md`](repo-hosts.md)) or the tailoring branch was never merged, ask the user to pull or merge first; hashes compared against stale files prove nothing. If they continue anyway, say so in the record.
