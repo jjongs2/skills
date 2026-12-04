@@ -102,7 +102,7 @@ previous_tailoring:
 ```
 
 - `commit` is the full hash of the commit on the default branch that the re-tailoring branch was created from. The record in that commit has the replaced block as its current block, so `git show "<commit>:<output_dir>/tailoring-record.md"` recovers it.
-- Before writing a pointer, run that command and check that the file's `process_tailoring` block parses and equals the block being replaced. If it does not (the re-tailoring did not start from the default branch, as when updating an unmerged tailoring branch), write a full block instead.
+- Before writing a pointer, check that the commit is on the default branch (`git merge-base --is-ancestor "<commit>" "<default branch>"`), then run the command above and check that the file's `process_tailoring` block parses and equals the block being replaced. If either check fails, write a full block instead. This happens when the re-tailoring updates or stacks on an unmerged tailoring branch: no default-branch commit holds the replaced block yet, and a branch commit can vanish after a squash merge.
 - A **full block** is the whole replaced `process_tailoring` block under the top key `previous_tailoring`. Records of format 1.0.0 hold only full blocks. A full block still reads as is; re-tailoring offers to convert it (see *Converting full blocks*).
 - An entry with a `commit` field is a pointer; any other entry is a full block.
 
@@ -132,7 +132,7 @@ Entered when the record exists with a parseable `process_tailoring` block.
 
 1. **Parse** the block. If it does not parse, tell the user and offer a fresh run that keeps the old record as `tailoring-record.previous.md`. Then compare its `skill_version` with the format version in SKILL.md and act on the levels that differ, as the table there says:
    - MAJOR older: map old fields to current ones and list the migrations in the first message.
-   - MINOR older: read the record as is; write the current structure at step 7.
+   - MINOR older: read the record as is; write the current structure at steps 7 and 8.
    - any level older: say in the first message that regenerated files will change (at least their stamps) although no decision changed. Checkpoint 2's file list marks those files *regenerate (format <old> → <new>)*.
    - newer than the skill: say so and ask before writing, since this run may drop what it does not know.
 
@@ -142,5 +142,5 @@ Entered when the record exists with a parseable `process_tailoring` block.
 4. **What changed.** Ask once what changed since the last run, and offer the re-tailoring triggers from the record as prompts. Re-ask only the interview items the answer touches. On the standard path also re-ask items recorded with `confidence: low`; on the fast path just list the recorded assumptions in one line for confirmation. Re-run the scan for size and history.
 5. **Re-judge** only if a decisive axis or risk changed, any axis moved a band, an obligation was added or removed, or the user asks. When re-judging, run Step 3 and Checkpoint 1 as usual. Otherwise keep the verdict and skip Checkpoint 1.
 6. **Re-decide** only the elements affected by what changed. Checkpoint 2 always runs: show the decision diff (old → new, with reason), never the whole catalogue, plus the file list.
-7. **Write** on a new branch from the default branch, and note the full hash of the commit it starts from: it is the History pointer's `commit`. If the previous tailoring branch is unmerged, ask whether to update that branch or stack on it. Update the record: new date and `status: trial`; set a new review date only if decisions changed or the user asks, otherwise keep it. Regenerate owned files that were not hand-edited (an unchanged decision should produce identical bytes); propose merges for the rest.
+7. **Write** on a new branch from the default branch, and note the full hash of the commit it starts from: it is the History pointer's `commit`. If the previous tailoring branch is unmerged, ask whether to update that branch or stack on it; either way the replaced block gets a full History entry (see *History entries*). Update the record: new date and `status: trial`; set a new review date only if decisions changed or the user asks, otherwise keep it. Regenerate owned files that were not hand-edited (an unchanged decision should produce identical bytes); propose merges for the rest.
 8. **History.** Add a pointer entry for the replaced block at the top of `## History` (see *History entries*), with why it was replaced in one line. Keep the existing entries; convert full blocks only if the user agreed at step 1.

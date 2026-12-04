@@ -13,7 +13,7 @@ Reference for Step 0 (target) and Step 5 (write).
 - **Stale clone**: if the newest commit is weeks old but the user says the team is active, say so and ask the user to pull (or to confirm where the work happens) before trusting history statistics.
 - **Unborn HEAD** (a fresh `git init` or an empty repository): ask to create an empty initial commit on the default branch first, so the tailoring branch has a base for review.
 - **Published docs**: if `docs/` is the source of a published site (`mkdocs.yml`, `docusaurus.config.*`, Sphinx `conf.py`, a docs workflow), ask whether process files should be published. If not, propose `.github/process/` (GitHub) or `.gitlab/process/` (GitLab) instead of `docs/process/`, or an exclude entry as a merge proposal.
-- **Default branch**: the remote's HEAD (`git symbolic-ref --short refs/remotes/origin/HEAD`); with no remote, ask which branch the team merges into if it is not obvious. Re-tailoring branches start from it, and History pointers name commits on it.
+- **Default branch**: the branch the team merges into. Read it from the remote's HEAD (`git symbolic-ref --short refs/remotes/<remote>/HEAD`, which prints `<remote>/<branch>`). If that fails or there is no remote, ask the user unless it is obvious. Tailoring branches start from it, and History pointers name commits on it.
 
 ## Scan for facts
 
@@ -64,7 +64,7 @@ Existing-template checks before writing:
 
 ## Branch, commit, review
 
-- Create branch `process-tailoring/<YYYY-MM-DD>` from the current HEAD, write, and commit with a message naming the verdict.
+- Create branch `process-tailoring/<YYYY-MM-DD>` from the default branch (re-tailoring step 7 says when it stacks on an unmerged tailoring branch instead), write, and commit with a message naming the verdict.
 - Commit with the repository's configured git identity. If none is configured, ask which to use.
 - Ask before pushing or opening a PR/MR. Without a remote, skip that question: hand over the branch and a ready PR body, and say the team review needs another channel until a remote exists. The PR body requests team review, states the trial period and review date, and links the tailoring record. This is the affected-party input step.
 - Never change remote settings (branch protection, required checks, labels, CI). Put them in the next-steps checklist.
