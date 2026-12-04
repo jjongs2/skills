@@ -1,7 +1,7 @@
 ---
 name: process-tailoring
-description: Recommend a development process for a project from software-engineering references, tailor it element by element, and set it up in the repository as a trial for team review. Use when the user explicitly asks to set up or revisit a project's development process: at the start of a project, when a team's way of working no longer fits, or after the team, risks or obligations change.
-compatibility: Written for Claude Code (user-invoked via disable-model-invocation; dispatches a sub-agent for the repository scan). Needs git; works with GitHub, GitLab or no remote.
+description: "Recommend a development process for a project from software-engineering references, tailor it element by element, and set it up in the repository as a trial for team review. Use when the user explicitly asks to set up or revisit a project's development process: at the start of a project, when a team's way of working no longer fits, or after the team, risks or obligations change."
+compatibility: "Written for Claude Code (user-invoked via disable-model-invocation; dispatches a sub-agent for the repository scan). Needs git; works with GitHub, GitLab or no remote."
 disable-model-invocation: true
 ---
 

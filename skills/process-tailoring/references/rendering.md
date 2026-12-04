@@ -14,6 +14,8 @@ Reference for Step 5. Notes per file in [`../templates/`](../templates/). `{{…
 
 **agent-section.md.** Behaviour rules for agents, stated positively and checkably. No skill names: teammates' agents may not have them installed.
 
+**issue/*.md.** Front matter values stay in double quotes after rendering, so a colon or brace in the text cannot break the YAML.
+
 **issue/feature.md.** Add only the fields the Definition of Ready requires, for example risk, affected requirement ID (E11) or security impact (E09).
 
 **issue/bug.md.** Use a severity scale that matches the criticality band; under an obligation, add the problem-resolution fields it requires.
