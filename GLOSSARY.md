@@ -12,6 +12,10 @@ _Avoid_: Compliance requirement, regulated domain
 The knowledge about one area of concern, such as safety or security, that is laid over the tailored process when the project's circumstances or an **Obligation** call for it. An overlay only ever makes the process stricter.
 _Avoid_: Context (means an agent's context), domain (means a Cynefin domain), concern, regulated domain
 
+**Exposure**:
+What a project handles or faces that a leak or an attacker could reach: personal data, payment or financial data, or being internet-facing. Any one of them counts.
+_Avoid_: Attack surface, sensitivity
+
 **Lock**:
 A floor on part of the process that an **Obligation** causes and the user cannot lighten.
 _Avoid_: Mandatory element, hard requirement
